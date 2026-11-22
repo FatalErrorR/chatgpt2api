@@ -1,4 +1,5 @@
 import type { SystemLog } from "./api";
+import { formatUtc8 } from "./utc8.ts";
 
 // 展开详情里优先显示、并按这个顺序排的字段；其余字段排在后面
 const DETAIL_LABELS: Record<string, string> = {
@@ -51,6 +52,7 @@ const STATUS_TEXT: Record<string, string> = { success: "成功", failed: "失败
 export function formatDetailValue(key: string, value: unknown) {
   if (key === "duration_ms" && typeof value === "number") return `${(value / 1000).toFixed(2)} s`;
   if (key === "status" && typeof value === "string") return STATUS_TEXT[value] ?? value;
+  if ((key === "started_at" || key === "ended_at") && typeof value === "string") return formatUtc8(value) || value;
   return String(value);
 }
 

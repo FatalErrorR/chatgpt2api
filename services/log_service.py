@@ -52,9 +52,14 @@ class LogService:
         return json.dumps(item, ensure_ascii=False, separators=(",", ":"))
 
     @staticmethod
+    def _utc8_day(item: dict[str, Any]) -> str:
+        """日志的日期按 UTC+8 算（time 存的是服务器本地时间），和前端显示、今日生图一致。"""
+        occurred = _parse_server_local_time(item.get("time"), _server_tz())
+        return occurred.strftime("%Y-%m-%d") if occurred else str(item.get("time") or "")[:10]
+
+    @staticmethod
     def _matches_filters(item: dict[str, Any], *, type: str = "", start_date: str = "", end_date: str = "") -> bool:
-        t = str(item.get("time") or "")
-        day = t[:10]
+        day = LogService._utc8_day(item)
         if type and item.get("type") != type:
             return False
         if start_date and day < start_date:
@@ -86,7 +91,7 @@ class LogService:
             item = self._parse_line(raw_line, 0)
             if item is None:
                 continue
-            day = str(item.get("time") or "")[:10]
+            day = self._utc8_day(item)
             if start_date and day and day < start_date:
                 break
             if not self._matches_filters(item, type=type, start_date=start_date, end_date=end_date):
@@ -220,7 +225,7 @@ class LogService:
         count = len(urls) if isinstance(urls, list) else 0
         if kind is None or count <= 0:
             return None
-        occurred = _parse_server_local_time(item.get("time"), datetime.now().astimezone().tzinfo or timezone.utc)
+        occurred = _parse_server_local_time(item.get("time"), _server_tz())
         if occurred is None:
             return None
         return occurred.strftime("%Y-%m-%d"), kind, count
@@ -272,6 +277,11 @@ class LogService:
         # list() derives ids for legacy id-less lines with line number 0; match that.
         item = self._parse_line(text, 0)
         return item is not None and item["id"] in target_ids
+
+
+def _server_tz():
+    """日志 time 用的服务器本地时区（线上容器是 UTC）。"""
+    return datetime.now().astimezone().tzinfo or timezone.utc
 
 
 def _parse_server_local_time(value: object, server_tz: datetime.tzinfo) -> datetime | None:

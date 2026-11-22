@@ -21,6 +21,7 @@ import { shortError } from "@/lib/log-detail";
 import { buildTodos, formatSize, settle, type Loaded, type OverviewSources, type Todo } from "@/lib/overview";
 import { ABNORMAL_PROXY_FILTER } from "@/lib/proxy-match";
 import { cn } from "@/lib/utils";
+import { formatUtc8, todayUtc8 } from "@/lib/utc8";
 import { getDefaultRouteForRole } from "@/store/auth";
 
 import { AccountsWorkspace, type AccountsWorkspaceContext } from "./accounts/components/accounts-workspace";
@@ -48,11 +49,6 @@ function formatNumber(value: number) {
   return value.toLocaleString("en-US");
 }
 
-function today() {
-  const now = new Date();
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
 
 type ExtraSources = Pick<OverviewSources, "counts" | "storage" | "logs">;
 const PENDING = { ok: false as const, error: "" };
@@ -120,7 +116,7 @@ function useExtraSources() {
     const [counts, storage, logs] = await Promise.allSettled([
       fetchImageOutputCounts(),
       fetchImageStorage(),
-      fetchSystemLogs({ type: "call", start_date: today() }).then((result) => result.items),
+      fetchSystemLogs({ type: "call", start_date: todayUtc8() }).then((result) => result.items),
     ]);
     setSources({ counts: settle(counts), storage: settle(storage), logs: settle(logs) });
     setLoaded(true);
@@ -364,7 +360,7 @@ function FailedCallsPanel({ extra, extraLoaded }: { extra: ExtraSources; extraLo
                 const detail = (item.detail ?? {}) as { endpoint?: string; error?: string; account_email?: string; model?: string };
                 return (
                   <tr key={item.id} className="border-t border-line first:border-t-0">
-                    <td className="py-2 pr-4 pl-3 font-mono text-xs whitespace-nowrap text-ink-2 shadow-[inset_2px_0_0_var(--bad)]">{String(item.time).slice(11)}</td>
+                    <td className="py-2 pr-4 pl-3 font-mono text-xs whitespace-nowrap text-ink-2 shadow-[inset_2px_0_0_var(--bad)]">{formatUtc8(item.time, "HH:mm:ss") || String(item.time).slice(11)}</td>
                     <td className="py-2 pr-4 whitespace-nowrap text-ink">{detail.endpoint || "—"}</td>
                     <td className="hidden max-w-[240px] truncate py-2 pr-4 text-ink-3 md:table-cell" title={detail.account_email}>{detail.account_email || "—"}</td>
                     <td className="max-w-[420px] truncate py-2 text-ink-3" title={detail.error}>
@@ -389,7 +385,7 @@ function Overview() {
   return (
     <AccountsWorkspace
       title="总览"
-      description={new Date().toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "long" })}
+      description={new Date().toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "long", timeZone: "Asia/Shanghai" })}
       onReload={() => void reloadExtra()}
       top={(ctx) => <OverviewTop ctx={ctx} extra={extra} extraLoaded={extraLoaded} reloadExtra={() => void reloadExtra()} />}
       bottom={() => <FailedCallsPanel extra={extra} extraLoaded={extraLoaded} />}

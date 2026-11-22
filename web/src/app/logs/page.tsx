@@ -17,6 +17,7 @@ import { EmptyState, ErrorState, SkeletonLines } from "@/components/ui/states";
 import { StatusDot } from "@/components/ui/status-dot";
 import { deleteSystemLogs, fetchSystemLogs, type SystemLog } from "@/lib/api";
 import { detailEntries, formatDuration, getUrls, isFailed, shortError, text } from "@/lib/log-detail";
+import { formatUtc8 } from "@/lib/utc8";
 import { useAuthGuard } from "@/lib/use-auth-guard";
 import { cn } from "@/lib/utils";
 
@@ -233,7 +234,7 @@ function LogsContent() {
                       />
                       <button type="button" className="grid min-w-0 flex-1 gap-1 text-left" onClick={() => setExpandedId(expanded ? null : item.id)}>
                         <div className="flex items-center gap-2">
-                          <span className="shrink-0 font-mono text-xs whitespace-nowrap text-ink-2">{String(item.time).slice(5)}</span>
+                          <span className="shrink-0 font-mono text-xs whitespace-nowrap text-ink-2">{formatUtc8(item.time, "MM-DD HH:mm:ss") || String(item.time).slice(5)}</span>
                           <span className="flex-1" />
                           {isCallLog ? (
                             failed ? (
@@ -310,7 +311,7 @@ function LogsContent() {
                           <td className={cn("w-10 py-3 pl-4", failed && "shadow-[inset_2px_0_0_var(--bad)]")} onClick={(event) => event.stopPropagation()}>
                             <Checkbox aria-label="选择这条" checked={selectedSet.has(item.id)} onCheckedChange={(checked) => toggleIds([item.id], Boolean(checked))} />
                           </td>
-                          <td className="px-2.5 py-3 font-mono text-xs whitespace-nowrap text-ink-2">{String(item.time).slice(5)}</td>
+                          <td className="px-2.5 py-3 font-mono text-xs whitespace-nowrap text-ink-2">{formatUtc8(item.time, "MM-DD HH:mm:ss") || String(item.time).slice(5)}</td>
                           {isCallLog ? (
                             <>
                               <td className="px-2.5 py-3 whitespace-nowrap text-ink">{text(item, "endpoint") || "—"}</td>

@@ -91,25 +91,17 @@ test("需要处理：账号和代理的问题直接筛选表格，加载失败�
   );
 });
 
-test("导入时间按本地时区显示，没有导入记录时用首次加入时间", () => {
-  const local = (iso: string) => {
-    const date = new Date(iso);
-    const pad = (num: number) => String(num).padStart(2, "0");
-    return {
-      short: `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`,
-      day: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
-    };
-  };
+test("导入时间、恢复时间都按 UTC+8 显示，没有导入记录时用首次加入时间", () => {
+  // 后端存 UTC：01:00:05 UTC = 09:00:05 UTC+8；16:30 UTC 已是 UTC+8 的第二天
   const imported = formatImportedAt({ imported_at: "2026-11-22 01:00:05", created_at: "2026-11-22 01:00:05" });
-  assert.equal(imported.short, local("2026-11-22T01:00:05Z").short);
-  assert.match(imported.full, /^导入于 /);
-  assert.doesNotMatch(imported.full, /首次加入/);
+  assert.equal(imported.short, "11-22 09:00");
+  assert.equal(imported.full, "导入于 2026-11-22 09:00:05");
 
-  const reimported = formatImportedAt({ imported_at: "2026-11-23 08:30:00", created_at: "2026-10-31 04:52:03" });
-  assert.equal(reimported.short, local("2026-11-23T08:30:00Z").short);
-  assert.match(reimported.full, new RegExp(`首次加入 ${local("2026-10-31T04:52:03Z").day}`));
+  const reimported = formatImportedAt({ imported_at: "2026-11-23 16:30:00", created_at: "2026-10-31 04:52:03" });
+  assert.equal(reimported.short, "11-24 00:30");
+  assert.equal(reimported.full, "导入于 2026-11-24 00:30:00\n首次加入 2026-10-31 12:52");
 
-  // 后端回填前的老数据：只有 created_at
-  assert.equal(formatImportedAt({ created_at: "2026-10-31 04:52:03" }).short, local("2026-10-31T04:52:03Z").short);
+  assert.equal(formatImportedAt({ created_at: "2026-10-31 04:52:03" }).short, "10-31 12:52");
   assert.equal(formatImportedAt({}).short, "—");
+  assert.equal(formatRestoreAt("2026-11-23T04:06:19+00:00", NOW).absolute, "11-23 12:06");
 });
