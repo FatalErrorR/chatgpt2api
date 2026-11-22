@@ -7,6 +7,7 @@ import {
   accountStatusError,
   availableQuota,
   facetCounts,
+  formatImportedAt,
   formatRestoreAt,
   matchesStatusFilter,
   paginationItems,
@@ -88,4 +89,27 @@ test("需要处理：账号和代理的问题直接筛选表格，加载失败�
       ["磁盘空间不足", "/image-manager"],
     ],
   );
+});
+
+test("导入时间按本地时区显示，没有导入记录时用首次加入时间", () => {
+  const local = (iso: string) => {
+    const date = new Date(iso);
+    const pad = (num: number) => String(num).padStart(2, "0");
+    return {
+      short: `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`,
+      day: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
+    };
+  };
+  const imported = formatImportedAt({ imported_at: "2026-11-22 01:00:05", created_at: "2026-11-22 01:00:05" });
+  assert.equal(imported.short, local("2026-11-22T01:00:05Z").short);
+  assert.match(imported.full, /^导入于 /);
+  assert.doesNotMatch(imported.full, /首次加入/);
+
+  const reimported = formatImportedAt({ imported_at: "2026-11-23 08:30:00", created_at: "2026-10-31 04:52:03" });
+  assert.equal(reimported.short, local("2026-11-23T08:30:00Z").short);
+  assert.match(reimported.full, new RegExp(`首次加入 ${local("2026-10-31T04:52:03Z").day}`));
+
+  // 后端回填前的老数据：只有 created_at
+  assert.equal(formatImportedAt({ created_at: "2026-10-31 04:52:03" }).short, local("2026-10-31T04:52:03Z").short);
+  assert.equal(formatImportedAt({}).short, "—");
 });

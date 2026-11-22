@@ -60,12 +60,29 @@ export function restoreLabel(account: Pick<Account, "status">, restore: { relati
   return restore.relative;
 }
 
-export function formatCreatedAt(raw?: string | null) {
-  if (!raw) return "—";
-  const date = new Date(`${raw}Z`);
-  if (Number.isNaN(date.getTime())) return String(raw).slice(0, 10);
-  const pad = (num: number) => String(num).padStart(2, "0");
-  return `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+/** 后端存的是 UTC 的 "YYYY-MM-DD HH:mm:ss"，按本地时区显示。 */
+function parseUtcTime(raw?: string | null) {
+  if (!raw) return null;
+  const text = String(raw).trim();
+  const date = new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(text) ? text : `${text.replace(" ", "T")}Z`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+const pad = (num: number) => String(num).padStart(2, "0");
+
+/** 导入时间：表格里显示「月-日 时:分」，悬停显示完整时间；首次加入时间不同时一并列出。 */
+export function formatImportedAt(account: Pick<Account, "imported_at" | "created_at">) {
+  const raw = account.imported_at || account.created_at;
+  const date = parseUtcTime(raw);
+  if (!date) return { short: raw ? String(raw).slice(0, 16) : "—", full: raw ? String(raw) : "" };
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const time = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  let full = `导入于 ${day} ${time}:${pad(date.getSeconds())}`;
+  const created = parseUtcTime(account.created_at);
+  if (created && account.imported_at && Math.abs(created.getTime() - date.getTime()) >= 1000) {
+    full += `\n首次加入 ${created.getFullYear()}-${pad(created.getMonth() + 1)}-${pad(created.getDate())} ${pad(created.getHours())}:${pad(created.getMinutes())}`;
+  }
+  return { short: `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${time}`, full };
 }
 
 export function isEditUploadCooled(account: { edit_upload_blocked_until?: string | null }, now = Date.now()) {

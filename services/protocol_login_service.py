@@ -242,8 +242,9 @@ class ProtocolLoginService:
             None,
         )
         if existing:
+            # 已在号池的邮箱原地换 token，也算一次导入
             token = account_service._apply_refreshed_tokens(existing["access_token"], token_data, "protocol_login")
-            account_service.update_account(token, extra, quiet=True)
+            account_service.update_account(token, {**extra, "imported_at": account_service._now()}, quiet=True)
         else:
             token = result["access_token"]
             account_service.add_account_items([{**token_data, **extra}])

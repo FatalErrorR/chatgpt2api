@@ -285,6 +285,8 @@ class AccountService:
         normalized["last_token_refresh_error"] = normalized.get("last_token_refresh_error") or None
         normalized["last_token_refresh_error_at"] = normalized.get("last_token_refresh_error_at") or None
         normalized["created_at"] = normalized.get("created_at") or AccountService._now()
+        # 最近一次导入的时间（每次导入都写，重新导入同一账号也更新）；没有导入记录的老账号用首次加入时间
+        normalized["imported_at"] = normalized.get("imported_at") or normalized["created_at"]
         return normalized
 
     @staticmethod
@@ -1410,13 +1412,14 @@ class AccountService:
         with self._lock:
             added = 0
             skipped = 0
+            imported_at = self._now()
             for access_token, payload in deduped.items():
                 current = self._accounts.get(access_token)
                 if current is None:
                     added += 1
                     self._cumulative_total += 1
                     self._save_cumulative_total()
-                    current = {"created_at": self._now()}
+                    current = {"created_at": imported_at}
                 else:
                     skipped += 1
                 incoming = dict(payload)
@@ -1428,6 +1431,8 @@ class AccountService:
                         **incoming,
                         "access_token": access_token,
                         "type": str(incoming.get("type") or current.get("type") or "free"),
+                        # 导入时间总是这次导入的时间，不沿用导入文件里带的旧值
+                        "imported_at": imported_at,
                     }
                 )
                 if account is not None:
