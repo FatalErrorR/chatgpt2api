@@ -107,7 +107,7 @@ export function ConfigCard() {
               placeholder="分钟"
              
             />
-            <p className="text-xs text-ink-3">单位分钟，控制账号自动刷新频率。</p>
+            <p className="text-xs text-ink-3">单位分钟，正常账号整体刷新一次的间隔，改了立即生效。限流账号到额度重置时间后 5 分钟内自动检查，不受它影响。</p>
           </div>
           <div className="space-y-2">
             <label className="text-sm text-ink-2">单代理最多账号数</label>

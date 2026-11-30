@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import time
 from threading import Event, Thread
 
 from fastapi import HTTPException, Request
@@ -79,35 +80,48 @@ def sanitize_sub2api_servers(servers: list[dict]) -> list[dict]:
     return [sanitized for server in servers if (sanitized := sanitize_sub2api_server(server)) is not None]
 
 
-def start_limited_account_watcher(stop_event: Event) -> Thread:
-    interval_seconds = config.refresh_account_interval_minute * 60
+# 巡检节拍：每拍只查到了重置时间的限流账号、快过期的 token 和到期的 refresh token 保活，都是按需的
+ACCOUNT_WATCH_TICK_SECONDS = 5 * 60
 
+
+def account_watch_tick(now: float, last_full_refresh_at: float | None) -> float | None:
+    """巡检一拍。正常账号选号时会即时检查，只按设置里的「账号刷新间隔」整体刷新一次，
+    间隔每拍重新读，改了设置不用重启。返回这次整体刷新的时间（没刷就原样返回上次的）。"""
+    full_interval = max(1, config.refresh_account_interval_minute) * 60
+    full_due = last_full_refresh_at is None or now - last_full_refresh_at >= full_interval
+    limited_tokens = account_service.list_due_limited_tokens()
+    normal_tokens = account_service.list_normal_tokens() if full_due else []
+    expiring_tokens = account_service.list_expiring_access_tokens()
+    keepalive_tokens = account_service.list_refresh_token_keepalive_tokens()
+    tokens = list(dict.fromkeys([*limited_tokens, *normal_tokens, *expiring_tokens]))
+    expiring_token_set = set(expiring_tokens)
+    keepalive_tokens = [token for token in keepalive_tokens if token not in expiring_token_set]
+    if tokens:
+        print(
+            "[account-watcher] checking "
+            f"{len(limited_tokens)} limited accounts due for reset, "
+            f"{len(normal_tokens)} normal accounts, "
+            f"{len(expiring_tokens)} expiring access tokens"
+        )
+        account_service.refresh_accounts(tokens)
+    if keepalive_tokens:
+        print(f"[account-watcher] keepalive {len(keepalive_tokens)} refresh tokens")
+        result = account_service.keepalive_refresh_tokens(keepalive_tokens)
+        if result.get("errors"):
+            print(f"[account-watcher] keepalive errors: {result['errors']}")
+    return now if full_due else last_full_refresh_at
+
+
+def start_limited_account_watcher(stop_event: Event) -> Thread:
     def worker() -> None:
+        last_full_refresh_at: float | None = None
         while not stop_event.is_set():
+            started = time.monotonic()
             try:
-                limited_tokens = account_service.list_limited_tokens()
-                normal_tokens = account_service.list_normal_tokens()
-                expiring_tokens = account_service.list_expiring_access_tokens()
-                keepalive_tokens = account_service.list_refresh_token_keepalive_tokens()
-                tokens = list(dict.fromkeys([*limited_tokens, *normal_tokens, *expiring_tokens]))
-                expiring_token_set = set(expiring_tokens)
-                keepalive_tokens = [token for token in keepalive_tokens if token not in expiring_token_set]
-                if tokens:
-                    print(
-                        "[account-watcher] checking "
-                        f"{len(limited_tokens)} limited accounts, "
-                        f"{len(normal_tokens)} normal accounts, "
-                        f"{len(expiring_tokens)} expiring access tokens"
-                    )
-                    account_service.refresh_accounts(tokens)
-                if keepalive_tokens:
-                    print(f"[account-watcher] keepalive {len(keepalive_tokens)} refresh tokens")
-                    result = account_service.keepalive_refresh_tokens(keepalive_tokens)
-                    if result.get("errors"):
-                        print(f"[account-watcher] keepalive errors: {result['errors']}")
+                last_full_refresh_at = account_watch_tick(started, last_full_refresh_at)
             except Exception as exc:
                 print(f"[account-watcher] fail {exc}")
-            stop_event.wait(interval_seconds)
+            stop_event.wait(ACCOUNT_WATCH_TICK_SECONDS)
 
     thread = Thread(target=worker, name="account-watcher", daemon=True)
     thread.start()

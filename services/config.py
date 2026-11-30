@@ -350,9 +350,9 @@ def _load_settings() -> LoadedSettings:
         )
 
     try:
-        refresh_interval = int(raw_config.get("refresh_account_interval_minute", 5))
+        refresh_interval = int(raw_config.get("refresh_account_interval_minute", 60))
     except (TypeError, ValueError):
-        refresh_interval = 5
+        refresh_interval = 60
 
     return LoadedSettings(
         auth_key=auth_key,
@@ -393,9 +393,9 @@ class ConfigStore:
     @property
     def refresh_account_interval_minute(self) -> int:
         try:
-            return int(self.data.get("refresh_account_interval_minute", 5))
+            return int(self.data.get("refresh_account_interval_minute", 60))
         except (TypeError, ValueError):
-            return 5
+            return 60
 
     @property
     def api_threadpool_tokens(self) -> int:

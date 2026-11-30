@@ -1344,6 +1344,32 @@ class AccountService:
                    and (token := item.get("access_token") or "")
             ]
 
+    @staticmethod
+    def _restore_due(restore_at: object, now: datetime) -> bool:
+        """限流账号到没到额度重置时间；没记录或认不出的时间按已到处理，免得一直查不到。"""
+        text = str(restore_at or "").strip()
+        if not text:
+            return True
+        try:
+            moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            return True
+        if moment.tzinfo is None:
+            moment = moment.replace(tzinfo=timezone.utc)
+        return moment <= now
+
+    def list_due_limited_tokens(self, now: datetime | None = None) -> list[str]:
+        """到了额度重置时间（或没记录重置时间）的限流账号：只有这些值得去上游查一次。"""
+        now = now or datetime.now(timezone.utc)
+        with self._lock:
+            return [
+                token
+                for item in self._accounts.values()
+                if item.get("status") == "限流"
+                   and self._restore_due(item.get("restore_at"), now)
+                   and (token := item.get("access_token") or "")
+            ]
+
     def list_normal_tokens(self) -> list[str]:
         with self._lock:
             return [
