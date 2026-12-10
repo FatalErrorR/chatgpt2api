@@ -43,8 +43,12 @@ export function shortError(error: string) {
   return error.split(/,\s*body=/)[0].trim() || "失败";
 }
 
-export function isFailed(item: SystemLog) {
-  return item.detail?.status === "failed";
+// 和后端 is_error_log 一致：调用失败，账号被标记异常、操作失败，或者带错误信息
+const ERROR_STATUSES = new Set(["failed", "异常", "失败"]);
+
+export function isErrorLog(item: SystemLog) {
+  const status = item.detail?.status;
+  return Boolean(item.detail?.error) || (typeof status === "string" && ERROR_STATUSES.has(status));
 }
 
 const STATUS_TEXT: Record<string, string> = { success: "成功", failed: "失败" };

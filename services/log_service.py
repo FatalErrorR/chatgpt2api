@@ -23,6 +23,38 @@ from utils.helper import anthropic_sse_stream, sse_json_stream
 LOG_TYPE_CALL = "call"
 LOG_TYPE_ACCOUNT = "account"
 INTERNAL_RESPONSE_KEYS = {"_account_email", "_conversation_id"}
+# 日志页一次最多返回多少条（从最新的往前数）
+LOG_LIST_LIMIT = 200
+# 「只看错误」认的状态：调用失败，账号被标记异常、操作失败；另外带 error 字段的也算
+ERROR_STATUSES = frozenset({"failed", "异常", "失败"})
+# 错误日志的原始行里一定有其中之一（字段名或带引号的状态值，和有没有空格无关）：
+# 先按子串粗筛，绝大多数行不用 json 解析
+_ERROR_MARKERS = ('"error"', *(f'"{status}"' for status in sorted(ERROR_STATUSES)))
+
+
+def is_error_log(item: dict[str, Any]) -> bool:
+    detail = item.get("detail")
+    if not isinstance(detail, dict):
+        return False
+    return bool(detail.get("error")) or detail.get("status") in ERROR_STATUSES
+
+
+def log_search_text(item: dict[str, Any]) -> str:
+    """关键词搜索的范围：摘要和详情里的所有值（不含字段名），小写。"""
+    parts = [str(item.get("summary") or "")]
+
+    def walk(value: object) -> None:
+        if isinstance(value, dict):
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+        elif value is not None:
+            parts.append(str(value))
+
+    walk(item.get("detail"))
+    return "\n".join(parts).lower()
 
 
 class LogService:
@@ -58,13 +90,26 @@ class LogService:
         return occurred.strftime("%Y-%m-%d") if occurred else str(item.get("time") or "")[:10]
 
     @staticmethod
-    def _matches_filters(item: dict[str, Any], *, type: str = "", start_date: str = "", end_date: str = "") -> bool:
+    def _matches_filters(
+        item: dict[str, Any],
+        *,
+        type: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        errors_only: bool = False,
+        keyword: str = "",
+    ) -> bool:
+        """keyword 要先转小写。"""
         day = LogService._utc8_day(item)
         if type and item.get("type") != type:
             return False
         if start_date and day < start_date:
             return False
         if end_date and day > end_date:
+            return False
+        if errors_only and not is_error_log(item):
+            return False
+        if keyword and keyword not in log_search_text(item):
             return False
         return True
 
@@ -82,19 +127,43 @@ class LogService:
                 file.write(line)
             self._bump_daily_counts_locked(item)
 
-    def list(self, type: str = "", start_date: str = "", end_date: str = "", limit: int = 200) -> list[dict[str, Any]]:
-        """Newest matching lines, read from the end of the file. Stops at `limit`."""
+    def list(
+        self,
+        type: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        limit: int = LOG_LIST_LIMIT,
+        errors_only: bool = False,
+        keyword: str = "",
+    ) -> list[dict[str, Any]]:
+        """Newest matching lines, read from the end of the file. Stops at `limit`.
+
+        errors_only 只要错误（见 is_error_log）；keyword 不分大小写，搜摘要和详情里的值。
+        日志有几百 MB：先在原始行上按子串粗筛，不可能命中的行不做 json 解析；
+        时间也直接比原始字符串，粗筛跳过的行照样能在越过开始日期时停下。
+        """
         if not self.path.exists() or limit <= 0:
             return []
+        start_local = _utc8_day_start_as_server_local(start_date) if start_date else ""
+        needle = keyword.strip().lower()
+        # 值里的引号、反斜杠在原始行里是转义过的，粗筛按转义后的写法找
+        raw_needle = json.dumps(needle, ensure_ascii=False)[1:-1]
         items: list[dict[str, Any]] = []
         for raw_line in self._reversed_lines():
+            if start_local:
+                occurred = _raw_time(raw_line)
+                if occurred and occurred < start_local:
+                    break
+            if raw_needle and raw_needle not in raw_line.lower():
+                continue
+            if errors_only and not any(marker in raw_line for marker in _ERROR_MARKERS):
+                continue
             item = self._parse_line(raw_line, 0)
             if item is None:
                 continue
-            day = self._utc8_day(item)
-            if start_date and day and day < start_date:
-                break
-            if not self._matches_filters(item, type=type, start_date=start_date, end_date=end_date):
+            if not self._matches_filters(
+                item, type=type, start_date=start_date, end_date=end_date, errors_only=errors_only, keyword=needle
+            ):
                 continue
             items.append(item)
             if len(items) >= limit:
@@ -282,6 +351,29 @@ class LogService:
 def _server_tz():
     """日志 time 用的服务器本地时区（线上容器是 UTC）。"""
     return datetime.now().astimezone().tzinfo or timezone.utc
+
+
+def _raw_time(raw_line: str) -> str:
+    """原始行里的 time（服务器本地时间，"YYYY-MM-DD HH:MM:SS"），不解析整行；找不到返回空串。
+
+    add() 把 id、time 写在最前面，第一个 "time": 就是它；值里的引号是转义过的，不会误中。"""
+    index = raw_line.find('"time":')
+    if index < 0:
+        return ""
+    quote = raw_line.find('"', index + 7)
+    if quote < 0 or quote > index + 8:  # 冒号后最多一个空格
+        return ""
+    value = raw_line[quote + 1:quote + 20]
+    return value if len(value) == 19 and value[4] == "-" and value[10] == " " and value[13] == ":" else ""
+
+
+def _utc8_day_start_as_server_local(day: str) -> str:
+    """UTC+8 的某天 0 点换成服务器本地时间的字符串，和日志的 time 直接比大小。认不出的日期返回空串。"""
+    try:
+        start = datetime.strptime(day[:10], "%Y-%m-%d").replace(tzinfo=timezone(timedelta(hours=8)))
+    except ValueError:
+        return ""
+    return start.astimezone(_server_tz()).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def _parse_server_local_time(value: object, server_tz: datetime.tzinfo) -> datetime | None:

@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Trash2 } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -12,11 +12,12 @@ import { PageHeader } from "@/components/page-header";
 import { batchBarClass, batchBarDangerClass } from "@/components/ui/batch-bar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
 import { EmptyState, ErrorState, SkeletonLines } from "@/components/ui/states";
 import { StatusDot } from "@/components/ui/status-dot";
 import { deleteSystemLogs, fetchSystemLogs, type SystemLog } from "@/lib/api";
-import { detailEntries, formatDuration, getUrls, isFailed, shortError, text } from "@/lib/log-detail";
+import { detailEntries, formatDuration, getUrls, isErrorLog, shortError, text } from "@/lib/log-detail";
 import { formatUtc8 } from "@/lib/utc8";
 import { useAuthGuard } from "@/lib/use-auth-guard";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,12 @@ const TYPE_OPTIONS = [
   [LogType.Call, "调用"],
   [LogType.Account, "账号"],
 ] as const;
+
+const RESULT_OPTIONS = [
+  ["all", "全部"],
+  ["errors", "只看错误"],
+] as const;
+type ResultFilter = (typeof RESULT_OPTIONS)[number][0];
 
 const PAGE_SIZE = 20;
 
@@ -89,6 +96,11 @@ function LogDetail({ item, onOpenImage, onDelete }: { item: SystemLog; onOpenIma
 function LogsContent() {
   const [items, setItems] = useState<SystemLog[]>([]);
   const [type, setType] = useState<LogTypeValue>(LogType.Call);
+  const [result, setResult] = useState<ResultFilter>("all");
+  // 关键词回车才搜：日志有几百 MB，搜不到时要扫完整个文件，不能每打一个字扫一遍
+  const [keywordInput, setKeywordInput] = useState("");
+  const [keyword, setKeyword] = useState("");
+  const [limit, setLimit] = useState(0);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -107,18 +119,24 @@ function LogsContent() {
   const currentPageSelected = currentRows.length > 0 && currentRows.every((item) => selectedSet.has(item.id));
   const columnCount = isCallLog ? 9 : 5;
 
+  // 慢的旧请求（搜关键词要扫很多行）晚回来时不能盖掉新结果
+  const requestSeq = useRef(0);
   const loadLogs = async () => {
+    const seq = ++requestSeq.current;
     setIsLoading(true);
     try {
-      const data = await fetchSystemLogs({ type, start_date: startDate, end_date: endDate });
+      const data = await fetchSystemLogs({ type, start_date: startDate, end_date: endDate, errors: result === "errors", q: keyword });
+      if (seq !== requestSeq.current) return;
       setItems(data.items);
+      setLimit(data.limit ?? 0);
       setLoadError("");
       setSelectedIds((current) => current.filter((id) => data.items.some((item) => item.id === id)));
       setPage(1);
     } catch (error) {
+      if (seq !== requestSeq.current) return;
       setLoadError(error instanceof Error ? error.message : "加载日志失败");
     } finally {
-      setIsLoading(false);
+      if (seq === requestSeq.current) setIsLoading(false);
     }
   };
 
@@ -147,9 +165,17 @@ function LogsContent() {
   useEffect(() => {
     setExpandedId(null);
     void loadLogs();
-  }, [type, startDate, endDate]);
+  }, [type, startDate, endDate, result, keyword]);
 
-  const hasFilter = Boolean(startDate || endDate);
+  const hasFilter = Boolean(startDate || endDate || result === "errors" || keyword);
+  const capped = limit > 0 && items.length >= limit;
+  const clearFilters = () => {
+    setStartDate("");
+    setEndDate("");
+    setResult("all");
+    setKeywordInput("");
+    setKeyword("");
+  };
 
   return (
     <section className="space-y-5">
@@ -166,15 +192,46 @@ function LogsContent() {
 
       <div className="flex flex-wrap items-center gap-2">
         <Segmented value={type} options={TYPE_OPTIONS} onChange={setType} />
+        <Segmented value={result} options={RESULT_OPTIONS} onChange={setResult} />
         <DateRangeFilter startDate={startDate} endDate={endDate} onChange={(start, end) => { setStartDate(start); setEndDate(end); }} />
+        <form
+          className="relative min-w-[220px] flex-1 sm:max-w-[320px]"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setKeyword(keywordInput.trim());
+          }}
+        >
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
+          <Input
+            value={keywordInput}
+            onChange={(event) => setKeywordInput(event.target.value)}
+            placeholder="回车搜索：账号、错误、提示词"
+            aria-label="搜索日志"
+            enterKeyHint="search"
+            className="pr-8 pl-9"
+          />
+          {keywordInput ? (
+            <button
+              type="button"
+              aria-label="清除关键词"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-[5px] p-1 text-ink-3 hover:text-ink"
+              onClick={() => {
+                setKeywordInput("");
+                setKeyword("");
+              }}
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
+        </form>
         {hasFilter ? (
-          <Button variant="ghost" size="sm" onClick={() => { setStartDate(""); setEndDate(""); }}>
-            清除日期
+          <Button variant="ghost" size="sm" onClick={clearFilters}>
+            清除筛选
           </Button>
         ) : null}
         <span className="flex-1" />
-        <span className="text-xs text-ink-3">
-          共 {items.length} 条 · 第 {safePage} / {pageCount} 页
+        <span className="text-xs text-ink-3" title={capped ? `只返回最新的 ${limit} 条，用日期、关键词或「只看错误」缩小范围` : undefined}>
+          {capped ? `最近 ${items.length} 条` : `共 ${items.length} 条`} · 第 {safePage} / {pageCount} 页
         </span>
       </div>
 
@@ -210,7 +267,7 @@ function LogsContent() {
         ) : items.length === 0 ? (
           <EmptyState
             title="没有日志"
-            description={hasFilter ? "这个日期范围里没有记录，换个范围或清除日期。" : isCallLog ? "还没有调用记录。" : "还没有账号操作记录。"}
+            description={hasFilter ? "没有符合筛选条件的记录，换个条件或清除筛选。" : isCallLog ? "还没有调用记录。" : "还没有账号操作记录。"}
           />
         ) : (
           <>
@@ -219,7 +276,7 @@ function LogsContent() {
             <div className="md:hidden">
               {currentRows.map((item) => {
                 const expanded = expandedId === item.id;
-                const failed = isFailed(item);
+                const failed = isErrorLog(item);
                 return (
                   <div
                     key={item.id}
@@ -300,7 +357,7 @@ function LogsContent() {
                   {currentRows.map((item) => {
                     const expanded = expandedId === item.id;
                     const urls = getUrls(item);
-                    const failed = isFailed(item);
+                    const failed = isErrorLog(item);
                     const toggle = () => setExpandedId(expanded ? null : item.id);
                     return (
                       <Fragment key={item.id}>

@@ -904,12 +904,15 @@ export async function deleteToTarget(targetFreeMb: number, dryRun = false) {
   );
 }
 
-export async function fetchSystemLogs(filters: { type?: string; start_date?: string; end_date?: string }) {
+/** errors 只看错误；q 是关键词（不分大小写，搜摘要和详情里的值）。最多返回最新的 limit 条。 */
+export async function fetchSystemLogs(filters: { type?: string; start_date?: string; end_date?: string; errors?: boolean; q?: string }) {
   const params = new URLSearchParams();
   if (filters.type) params.set("type", filters.type);
   if (filters.start_date) params.set("start_date", filters.start_date);
   if (filters.end_date) params.set("end_date", filters.end_date);
-  return httpRequest<{ items: SystemLog[] }>(`/api/logs${params.toString() ? `?${params.toString()}` : ""}`);
+  if (filters.errors) params.set("errors", "true");
+  if (filters.q) params.set("q", filters.q);
+  return httpRequest<{ items: SystemLog[]; limit: number }>(`/api/logs${params.toString() ? `?${params.toString()}` : ""}`);
 }
 
 export async function deleteSystemLogs(ids: string[]) {

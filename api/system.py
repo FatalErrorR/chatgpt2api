@@ -23,7 +23,7 @@ from services.image_service import (
 )
 from services.image_storage_service import ImageStorageError, image_storage_service
 from services.image_tags_service import delete_tag, get_all_tags, set_tags
-from services.log_service import log_service
+from services.log_service import LOG_LIST_LIMIT, log_service
 from services.proxy_service import proxy_settings, test_clearance, test_proxy
 
 
@@ -167,12 +167,22 @@ def create_router(app_version: str) -> APIRouter:
         return get_image_download_response(image_path)
 
     @router.get("/api/logs")
-    async def get_logs(type: str = "", start_date: str = "", end_date: str = "", authorization: str | None = Header(default=None)):
+    async def get_logs(
+        type: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        errors: bool = False,
+        q: str = "",
+        authorization: str | None = Header(default=None),
+    ):
+        """errors=true 只看错误；q 是关键词（账号、错误、模型、提示词等，不分大小写）。最多返回最新的 limit 条。"""
         require_admin(authorization)
         items = await run_in_threadpool(
-            log_service.list, type.strip(), start_date.strip(), end_date.strip()
+            lambda: log_service.list(
+                type.strip(), start_date.strip(), end_date.strip(), errors_only=errors, keyword=q.strip()[:200]
+            )
         )
-        return {"items": items}
+        return {"items": items, "limit": LOG_LIST_LIMIT}
 
     @router.get("/api/logs/image-counts")
     async def get_image_output_counts(authorization: str | None = Header(default=None)):
