@@ -162,6 +162,58 @@ class DistributionCapTests(ProxyOpsTestCase):
         self.assertEqual(pick_least_loaded(["a"], {"a": 9}, 2, None), ["a", "a"])
 
 
+class IdleAccountTests(ProxyOpsTestCase):
+    """异常、禁用的账号不发请求，不占代理名额：分配、上限、迁移都只算其余账号。"""
+
+    def set_status(self, token, status):
+        self.accounts.update_account(token, {"status": status}, quiet=True)
+
+    def entry(self, url):
+        return next(e for e in self.listed() if e["key"] == proxy_key(url))
+
+    def test_import_ignores_idle_accounts_when_balancing_and_capping(self):
+        self.max_patch.return_value = 2
+        self.seed({A: 3, B: 1})
+        self.set_status("t0-0", "异常")
+        self.set_status("t0-1", "禁用")
+        # A 上只有 1 个占名额（另 2 个异常 / 禁用），B 也是 1 个：平手按提交顺序先给 A，满 2 个后给 B
+        self.post("/api/accounts", {"tokens": ["n1", "n2"], "distribute_proxies": [A, B]})
+        self.assertEqual([self.accounts.get_account(t)["proxy"] for t in ("n1", "n2")], [A, B])
+        self.assertEqual((self.entry(A)["account_count"], self.entry(A)["active_account_count"]), (4, 2))
+        self.assertEqual((self.entry(B)["account_count"], self.entry(B)["active_account_count"]), (2, 2))
+        error = self.post("/api/accounts", {"tokens": ["n3"], "distribute_proxies": [A, B]}, status=400)
+        self.assertIn("还差 1 个位置", error["detail"]["error"])
+
+    def test_a_proxy_full_of_dead_accounts_gets_new_accounts_first(self):
+        self.seed({A: 3, B: 1})
+        for token in ("t0-0", "t0-1", "t0-2"):
+            self.set_status(token, "异常")
+        self.post("/api/accounts", {"tokens": ["n1"], "distribute_proxies": [B, A]})
+        self.assertEqual(self.accounts.get_account("n1")["proxy"], A)
+
+    def test_retire_moves_idle_accounts_without_using_capacity(self):
+        self.max_patch.return_value = 1
+        self.seed({A: 3, B: 1}, extra_proxies=[C])
+        self.set_status("t0-1", "异常")
+        self.set_status("t0-2", "禁用")
+        # 只有 1 个占名额的账号要找位置（C 空着）；异常 / 禁用的 2 个跟着迁走，不受上限限制
+        result = self.post("/api/proxies/retire", {"urls": [A], "dry_run": False})
+        self.assertEqual((result["moved"], result["disabled"]), (3, 1))
+        self.assertEqual(self.accounts.get_account("t0-0")["proxy"], C)
+        self.assertEqual(self.counts(), {proxy_key(B): 2, proxy_key(C): 2})
+        self.assertEqual({t["label"]: (t["before"], t["after"]) for t in result["targets"]}, {"10.0.0.2:1000": (1, 1), "10.0.0.3:1000": (0, 1)})
+        self.assertEqual((self.entry(B)["active_account_count"], self.entry(C)["active_account_count"]), (1, 1))
+
+    def test_targets_count_accounts_that_stay_put(self):
+        self.seed({A: 2, B: 1})
+        # A、B 都腾空后重新平分：t0-0 留在 A，t0-1 去 B，t1-0 去 A。A 最后 2 个（含留下的那个），B 1 个
+        plan = self.post("/api/accounts/reassign-proxy", {"tokens": ["t0-0", "t0-1", "t1-0"], "proxies": [A, B], "dry_run": True})
+        self.assertEqual(plan["unchanged"], 1)
+        self.assertEqual({t["label"]: (t["before"], t["after"]) for t in plan["targets"]}, {"10.0.0.1:1000": (2, 2), "10.0.0.2:1000": (1, 1)})
+        self.post("/api/accounts/reassign-proxy", {"tokens": ["t0-0", "t0-1", "t1-0"], "proxies": [A, B], "dry_run": False})
+        self.assertEqual(self.counts(), {proxy_key(A): 2, proxy_key(B): 1})
+
+
 class ReassignTests(ProxyOpsTestCase):
     def test_reassign_selected_accounts_to_all_usable_proxies(self):
         self.seed({A: 4}, extra_proxies=[B, C])

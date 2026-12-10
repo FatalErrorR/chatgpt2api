@@ -175,7 +175,7 @@ class ProtocolLoginService:
         }
         new_entries = [entry for entry in entries if entry["email"].strip().lower() not in existing]
         assigned = proxy_list.reserve(
-            distribute_proxies, len(new_entries), account_service.proxy_account_counts, config.proxy_max_accounts
+            distribute_proxies, len(new_entries), account_service.proxy_active_account_counts, config.proxy_max_accounts
         )
         for entry, url in zip(new_entries, assigned):
             entry["proxy"] = url

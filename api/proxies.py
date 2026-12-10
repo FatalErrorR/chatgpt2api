@@ -42,7 +42,7 @@ class ProxyBatchTestRequest(BaseModel):
 
 
 def _list() -> dict:
-    return {"items": proxy_list.list_entries(account_service.proxy_account_counts())}
+    return {"items": proxy_list.list_entries(account_service.proxy_account_counts(), account_service.proxy_active_account_counts())}
 
 
 def _test_proxies(urls: list[str]) -> dict:

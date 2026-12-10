@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from services.config import config
-from services.proxy_list_service import proxy_key
+from services.proxy_list_service import occupies_proxy_slot, proxy_key
 from services.log_service import (
     LOG_TYPE_ACCOUNT,
     log_service,
@@ -1102,15 +1102,18 @@ class AccountService:
             self._image_unavailable_until[access_token] = time.monotonic() + seconds
             self._image_slot_condition.notify_all()
 
-    def proxy_account_counts(self) -> dict[str, int]:
-        """每个单独配置的代理上挂了多少个账号。"""
+    def proxy_account_counts(self, active_only: bool = False) -> dict[str, int]:
+        """每个单独配置的代理上挂了多少个账号；active_only 只算占代理名额的（不含异常、禁用的账号）。"""
         counts: dict[str, int] = {}
         with self._lock:
             for item in self._accounts.values():
                 proxy = str(item.get("proxy") or "").strip()
-                if proxy:
+                if proxy and (not active_only or occupies_proxy_slot(item)):
                     counts[proxy] = counts.get(proxy, 0) + 1
         return counts
+
+    def proxy_active_account_counts(self) -> dict[str, int]:
+        return self.proxy_account_counts(active_only=True)
 
     def set_account_proxies(self, proxies_by_token: dict[str, str]) -> list[str]:
         """一次改多个账号的代理（一次落盘），返回真正改动了的账号 token。"""

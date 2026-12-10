@@ -158,7 +158,7 @@ def _import_proxies(tokens: list[str], proxy: str, distribute_proxies: list[str]
     new_tokens = [token for token in tokens if account_service.get_account(token) is None]
     try:
         assigned = proxy_list.reserve(
-            distribute_proxies, len(new_tokens), account_service.proxy_account_counts, config.proxy_max_accounts
+            distribute_proxies, len(new_tokens), account_service.proxy_active_account_counts, config.proxy_max_accounts
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail={"error": str(exc)}) from exc

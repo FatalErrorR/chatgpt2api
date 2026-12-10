@@ -1,7 +1,8 @@
 """代理运维：检测代理、把账号从失败代理迁走并停用代理、按需重新分配账号的代理。
 
 迁移规则和导入时的平均分配一致：每个账号给当前账号最少的可用代理（并列按清单顺序），每个代理不超过
-「单代理最多账号数」。可用代理 = 未停用、未被排除；没指定目标时还要跳过健康异常的代理。
+「单代理最多账号数」。账号数只算占名额的（不含异常、禁用的账号）。可用代理 = 未停用、未被排除；
+没指定目标时还要跳过健康异常的代理。
 所有操作都先算方案（dry_run 只返回方案），执行时在服务端重新算一遍再落盘，不信任前端传回的方案。
 """
 
@@ -13,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from services.account_service import account_service
 from services.config import config
 from services.log_service import LOG_TYPE_ACCOUNT, log_service
-from services.proxy_list_service import CapacityError, pick_least_loaded, proxy_key, proxy_list
+from services.proxy_list_service import CapacityError, occupies_proxy_slot, pick_least_loaded, proxy_key, proxy_list
 from services.proxy_service import test_proxy
 
 CHECK_WORKERS = 16
@@ -35,7 +36,7 @@ def _label(entry: dict) -> str:
 
 
 def _snapshot() -> tuple[list[dict], list[dict]]:
-    entries = proxy_list.list_entries(account_service.proxy_account_counts())
+    entries = proxy_list.list_entries(account_service.proxy_account_counts(), account_service.proxy_active_account_counts())
     return entries, account_service.list_accounts()
 
 
@@ -52,25 +53,40 @@ def _plan(move_accounts: list[dict], entries: list[dict], target_keys: set[str] 
     if move_accounts and not candidates:
         raise ReassignError("没有可用的代理接收这些账号（代理都已停用、异常或被排除），先添加或启用代理")
 
-    leaving = Counter(account.get("proxy_key") for account in move_accounts if account.get("proxy_key"))
+    # 负载和上限只算占名额的账号（不含异常、禁用），和导入时的平均分配一致
+    active_moves = [account for account in move_accounts if occupies_proxy_slot(account)]
+    idle_moves = [account for account in move_accounts if not occupies_proxy_slot(account)]
+    urls = [entry["url"] for entry in candidates]
+    leaving = Counter(account.get("proxy_key") for account in active_moves if account.get("proxy_key"))
     reserved = proxy_list.reserved_counts()
     loads = {
-        entry["url"]: entry["account_count"] - leaving.get(entry["key"], 0) + reserved.get(entry["key"], 0)
+        entry["url"]: entry["active_account_count"] - leaving.get(entry["key"], 0) + reserved.get(entry["key"], 0)
         for entry in candidates
     }
     max_per = config.proxy_max_accounts
-    picks = pick_least_loaded([entry["url"] for entry in candidates], loads, len(move_accounts), max_per)
+    picks = pick_least_loaded(urls, loads, len(active_moves), max_per)
+    # 异常、禁用的账号也得迁走（不然留在要停用的代理上），不占名额：分给账号总数最少的代理，不受上限限制
+    all_leaving = Counter(account.get("proxy_key") for account in move_accounts if account.get("proxy_key"))
+    gained = Counter(picks)
+    totals = {
+        entry["url"]: entry["account_count"] - all_leaving.get(entry["key"], 0) + gained[entry["url"]]
+        for entry in candidates
+    }
+    picks += pick_least_loaded(urls, totals, len(idle_moves))
 
     key_by_url = {entry["url"]: entry["key"] for entry in candidates}
     moves: list[dict] = []
     unchanged = 0
-    received: Counter[str] = Counter()
-    for account, url in zip(move_accounts, picks):
+    received: Counter[str] = Counter()  # 分到（含留在原处）的占名额账号；targets 的 before / after 只算占名额的
+    target_keys_seen: dict[str, None] = {}
+    for account, url in zip(active_moves + idle_moves, picks):
         target_key = key_by_url[url]
+        if occupies_proxy_slot(account):
+            received[target_key] += 1
         if account.get("proxy_key") == target_key:
             unchanged += 1
             continue
-        received[target_key] += 1
+        target_keys_seen[target_key] = None
         source = by_key.get(account.get("proxy_key") or "")
         moves.append({
             "token": account["access_token"],
@@ -83,10 +99,10 @@ def _plan(move_accounts: list[dict], entries: list[dict], target_keys: set[str] 
         {
             "key": key,
             "label": _label(by_key[key]),
-            "before": by_key[key]["account_count"],
-            "after": by_key[key]["account_count"] - leaving.get(key, 0) + received[key],
+            "before": by_key[key]["active_account_count"],
+            "after": by_key[key]["active_account_count"] - leaving.get(key, 0) + received[key],
         }
-        for key in received
+        for key in target_keys_seen
     ]
     targets.sort(key=lambda item: item["label"])
     return {"moves": moves, "unchanged": unchanged, "targets": targets, "max_per_proxy": max_per}

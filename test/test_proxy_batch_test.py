@@ -26,7 +26,7 @@ class ProxyBatchTestTests(unittest.TestCase):
             self.proxies.add(url)
         for target, value in (
             ("proxy_list", self.proxies),
-            ("account_service", mock.Mock(proxy_account_counts=lambda: {A: 2})),
+            ("account_service", mock.Mock(proxy_account_counts=lambda: {A: 2}, proxy_active_account_counts=lambda: {A: 1})),
         ):
             patcher = mock.patch.object(proxies_module, target, value)
             patcher.start()
@@ -42,6 +42,8 @@ class ProxyBatchTestTests(unittest.TestCase):
         self.assertEqual(sorted(call.args[0] for call in test.call_args_list), sorted([A, B, C]))
         self.assertEqual(data["results"][proxy_key(B)]["status"], 403)
         self.assertEqual(len(data["items"]), 3)
+        counts = {item["url"]: (item["account_count"], item["active_account_count"]) for item in data["items"]}
+        self.assertEqual(counts[A], (2, 1))  # 刷新后的清单带上占名额的账号数
 
     def test_only_2xx_or_3xx_counts_as_healthy(self):
         for _ in range(FAILURE_THRESHOLD):

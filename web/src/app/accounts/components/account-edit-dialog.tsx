@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ACCOUNT_STATUS_OPTIONS, accountStatusError } from "@/lib/account-format";
 import { testProxy, updateAccount, type Account, type AccountStatus, type ProxyEntry } from "@/lib/api";
-import { proxyForAccount } from "@/lib/proxy-match";
+import { proxyAccountsText, proxyForAccount } from "@/lib/proxy-match";
 
 import { proxyLabel } from "./account-import-dialog";
 
@@ -121,7 +121,7 @@ export function AccountEditDialog({
                 <SelectItem value={NO_PROXY}>不指定，走全局代理</SelectItem>
                 {proxies.filter((proxy) => !proxy.disabled || proxy.key === account?.proxy_key).map((proxy) => (
                   <SelectItem key={proxy.key} value={proxy.key}>
-                    {proxyLabel(proxy)} · {proxy.account_count} 个账号
+                    {proxyLabel(proxy)} · {proxyAccountsText(proxy)}
                     {proxy.disabled ? "（已停用）" : proxy.health.abnormal ? "（异常）" : ""}
                   </SelectItem>
                 ))}

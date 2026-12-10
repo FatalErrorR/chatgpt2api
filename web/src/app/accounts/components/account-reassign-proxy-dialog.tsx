@@ -13,7 +13,7 @@ import { Segmented } from "@/components/ui/segmented";
 import { SkeletonLines } from "@/components/ui/states";
 import { StatusDot } from "@/components/ui/status-dot";
 import { reassignAccountProxies, type Account, type ProxyEntry, type ProxyMovePlan } from "@/lib/api";
-import { proxyShortName } from "@/lib/proxy-match";
+import { proxyAccountsText, proxyShortName } from "@/lib/proxy-match";
 
 type Mode = "all" | "chosen";
 const MODES = [
@@ -116,7 +116,7 @@ export function AccountReassignProxyDialog({
                     <StatusDot tone={proxy.health.abnormal ? "bad" : proxy.health.successes > 0 ? "ok" : "off"} className="min-w-0 flex-1 overflow-hidden">
                       <span className="truncate">{proxyShortName(proxy)}</span>
                     </StatusDot>
-                    <span className="text-xs text-ink-3 tabular-nums">{proxy.account_count} 个账号</span>
+                    <span className="text-xs text-ink-3 tabular-nums">{proxyAccountsText(proxy)}</span>
                   </label>
                 ))}
                 {visible.length === 0 ? <div className="px-3 py-3 text-[13px] text-ink-3">没有匹配的代理</div> : null}

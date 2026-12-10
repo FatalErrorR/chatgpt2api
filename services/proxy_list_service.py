@@ -20,6 +20,12 @@ from services.proxy_service import normalize_proxy_url
 FAILURE_THRESHOLD = 3
 MAX_BATCH_LINES = 500
 PROXY_SCHEMES = {"http", "https", "socks", "socks4", "socks4a", "socks5", "socks5h"}
+# 这些状态的账号不再发请求，不占代理名额：分配新账号、迁移账号和「单代理最多账号数」只算其余账号
+IDLE_ACCOUNT_STATUSES = frozenset({"异常", "禁用"})
+
+
+def occupies_proxy_slot(account: dict) -> bool:
+    return account.get("status") not in IDLE_ACCOUNT_STATUSES
 
 
 def mask_proxy_url(url: str) -> str:
@@ -138,9 +144,13 @@ class ProxyList:
         return next((entry for entry in self._entries if proxy_key(entry["url"]) == key), None)
 
     # ── 清单 ──────────────────────────────────────────────
-    def list_entries(self, account_counts: dict[str, int]) -> list[dict]:
-        """返回清单；账号上用到但清单里没有的代理自动补进来（名字留空）。"""
+    def list_entries(self, account_counts: dict[str, int], active_counts: dict[str, int] | None = None) -> list[dict]:
+        """返回清单；账号上用到但清单里没有的代理自动补进来（名字留空）。
+
+        account_count 是代理上的全部账号，active_account_count 只算占名额的（不含异常、禁用），
+        没给 active_counts 时两者相同。"""
         counts = _counts_by_key(account_counts)
+        active = counts if active_counts is None else _counts_by_key(active_counts)
         with self._lock:
             missing = [url for url in account_counts if url and self._find_locked(url) is None]
             for url in missing:
@@ -155,6 +165,7 @@ class ProxyList:
                     "key": proxy_key(entry["url"]),
                     "masked_url": mask_proxy_url(entry["url"]),
                     "account_count": counts.get(proxy_key(entry["url"]), 0),
+                    "active_account_count": active.get(proxy_key(entry["url"]), 0),
                     "health": self._health_view_locked(entry["url"]),
                 }
                 for entry in self._entries
@@ -303,8 +314,12 @@ class ProxyList:
         max_per_proxy: int | None = None,
     ) -> list[str]:
         """把 count 个新账号分到候选代理并预留名额：每次给“已入库账号 + 其它批次预留 + 本批已分配”最少的，
-        并列按候选顺序，每个代理不超过 max_per_proxy。停用的代理不参与；异常代理先跳过，候选全部异常时
-        仍在它们之间分配，不退回直连。名额不够抛 CapacityError，什么都不预留。
+        并列按候选顺序（前端提交前把顺序打乱，平手就是随机挑），每个代理不超过 max_per_proxy。
+        停用的代理不参与；异常代理先跳过，候选全部异常时仍在它们之间分配，不退回直连。
+        名额不够抛 CapacityError，什么都不预留。
+
+        count_accounts 只应返回占名额的账号（account_service.proxy_active_account_counts）：
+        异常、禁用的账号不发请求，不挤占新账号。
 
         返回候选里的原始写法。账号入库（或登录失败）后必须对每个结果调用 release，否则名额一直占着。
         count_accounts 在锁内调用：入库后再 release，最坏只是短暂多算，不会少算。

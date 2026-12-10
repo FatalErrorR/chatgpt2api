@@ -396,7 +396,10 @@ export type ProxyEntry = {
   key: string;
   name: string;
   masked_url: string;
+  /** 代理上的全部账号（删除代理、迁走停用代理上的账号按这个数） */
   account_count: number;
+  /** 占名额的账号：不含异常、禁用的。平均分配和「单代理最多账号数」只算这些 */
+  active_account_count: number;
   health: ProxyHealth;
   /** 已停用：不再参与任何分配；停用前账号已迁走 */
   disabled: boolean;
