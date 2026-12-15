@@ -61,6 +61,10 @@ type PollTimeoutError struct {
 	Message        string
 	ConversationID string
 	AccountEmail   string
+	// TaskStarted: upstream had started drawing and the attempt already waited the rest of the
+	// budget on this account; the retry loop must not switch (that would draw a second time).
+	TaskStarted bool
+	WaitedSecs  int
 }
 
 func (e *PollTimeoutError) Error() string { return e.Message }
@@ -72,6 +76,69 @@ type ContentPolicyError struct {
 }
 
 func (e *ContentPolicyError) Error() string { return e.Message }
+
+// UpstreamTaskError is ImageUpstreamTaskError: the task list reported an error that is not a policy
+// refusal (「服务暂时不可用」) — upstream's service failing, not the account and not the prompt.
+type UpstreamTaskError struct {
+	Message        string
+	ConversationID string
+}
+
+func (e *UpstreamTaskError) Error() string { return e.Message }
+
+// InputTooLargeError is ImageInputTooLargeError: upstream answered input_too_large and this turn has
+// no image and no image task — the request is too long, not an account failure. A 400.
+type InputTooLargeError struct {
+	GenerationError
+}
+
+func (e *InputTooLargeError) Unwrap() error { return &e.GenerationError }
+
+func newInputTooLargeError(upstreamMessage, conversationID string) *InputTooLargeError {
+	message := "输入过长，上游拒绝处理：请缩短提示词或减少参考图后重试。"
+	if upstreamMessage != "" {
+		message += "（上游：" + truncateRunes(upstreamMessage, 200) + "）"
+	}
+	return &InputTooLargeError{GenerationError{Message: message, StatusCode: 400, ErrorType: "invalid_request_error",
+		Code: InputTooLargeCode, ConversationID: conversationID}}
+}
+
+// NotStartedError is ImageNotStartedError: upstream did not start drawing this turn
+// (tool_invoked=false, and neither the conversation nor the task list has an image task). The retry
+// loop decides by Reason whether to switch accounts or finish. A 502.
+type NotStartedError struct {
+	GenerationError
+	Reason       string
+	UpstreamText string
+	UpstreamCode string // upstream's error_code
+}
+
+func (e *NotStartedError) Unwrap() error { return &e.GenerationError }
+
+func newNotStartedError(reason, upstreamText, errorCode, conversationID string) *NotStartedError {
+	label := NotStartedReasons[reason]
+	if label == "" {
+		label = reason
+	}
+	message := "上游未启动生图：" + label
+	if errorCode != "" {
+		message += "（上游错误码 " + errorCode + "）"
+	}
+	if upstreamText != "" {
+		message += "。上游回复：" + truncateRunes(upstreamText, 200)
+	}
+	return &NotStartedError{GenerationError: GenerationError{Message: message, StatusCode: 502, ErrorType: "server_error",
+		Code: "image_generation_not_started", ConversationID: conversationID}, Reason: reason, UpstreamText: upstreamText, UpstreamCode: errorCode}
+}
+
+// truncateRunes is text[:n] on a Python str.
+func truncateRunes(text string, n int) string {
+	runes := []rune(text)
+	if len(runes) <= n {
+		return text
+	}
+	return string(runes[:n])
+}
 
 // GenerationError is ImageGenerationError: what the API turns into an OpenAI-style error.
 type GenerationError struct {

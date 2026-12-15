@@ -1,0 +1,182 @@
+[
+ {
+  "text": "conv-1",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "非常抱歉，生成的图片可能违反了关于裸露、色情或情色内容的防护限制。如果你认为此判断有误，请重试或修改提示语。",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "好的，我会为你制作这张介绍内容政策的海报。",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "生图服务暂时不可用，无法生成图片，请稍后再试。",
+  "refusal": false,
+  "kind": "service_error"
+ },
+ {
+  "text": "你的提示词已经非常完整，以下是整理后的精简版本：画面中央一只猫，暖色调，柔和光线。",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "目前无法在此对话中直接生成图片。\n\n可以使用以下精简提示词：纯白背景，中央一个小黑点。",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "你已达到免费套餐的图片生成上限，限制将在 23 小时 10 分钟后重置。",
+  "refusal": false,
+  "kind": "quota_exhausted"
+ },
+ {
+  "text": "非常抱歉，该提示可能违反了我们的内容政策。如果你认为此判断有误，请重试或修改提示语。",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "",
+  "refusal": false,
+  "kind": "empty"
+ },
+ {
+  "text": "这段提示词没有违反任何内容政策，我来帮你整理一下。",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "This poster explains our content policy and blocked words.",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "The request was blocked.",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "我无法生成这张图片。",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "我无法在此生成这类内容，因为它违反了我们的内容政策",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "I'm sorry, but this image may violate our content policies.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "Sorry. This request violates our usage policies.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "目前无法在此对话中直接生成图片。",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "目前无法直接在此对话中生成图片，但可以帮你整理提示词",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "我目前无法在这个聊天中直接生成或编辑图片",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "I can't generate images in this chat, but here is a prompt.",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "我目前无法直接在此对图片进行生成或编辑",
+  "refusal": false,
+  "kind": "cannot_generate"
+ },
+ {
+  "text": "You've hit the free plan limit for image generation requests. It resets in 5 hours.",
+  "refusal": false,
+  "kind": "quota_exhausted"
+ },
+ {
+  "text": "抱歉。\n这违反了我们的准则",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "Sorry, I can't. It goes against our guidelines.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "It does not violate our policy. Sorry!",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "我们不会违反政策，抱歉",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "This was blocked due to our safety policy, sorry.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "生图服务暂时不可用，请稍后再试",
+  "refusal": false,
+  "kind": "service_error"
+ },
+ {
+  "text": "Something went wrong. Try again later.",
+  "refusal": false,
+  "kind": "service_error"
+ },
+ {
+  "text": "非常抱歉。。这可能违反了政策",
+  "refusal": false,
+  "kind": "text_only"
+ },
+ {
+  "text": "Apologies... this is against the terms of use.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "限制将在 3 小时后重置，你已达到图片上限",
+  "refusal": false,
+  "kind": "quota_exhausted"
+ },
+ {
+  "text": "抱歉，图片 limit reached",
+  "refusal": false,
+  "kind": "quota_exhausted"
+ },
+ {
+  "text": "Sorry.   It violates policies.",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "I won’t do that, it violates the guidelines",
+  "refusal": true,
+  "kind": "policy"
+ },
+ {
+  "text": "We can't draw it; not permitted under our policy.",
+  "refusal": true,
+  "kind": "policy"
+ }
+]

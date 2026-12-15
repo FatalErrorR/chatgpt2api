@@ -102,6 +102,9 @@ func (nopBackend) QueryTasks(context.Context, string, time.Duration) ([]map[stri
 	return nil, nil
 }
 func (nopBackend) CheckTaskError(map[string]any) (bool, string) { return false, "" }
+func (nopBackend) ConversationImageState(context.Context, string) ([]string, []string, bool, error) {
+	return nil, nil, false, nil
+}
 func (nopBackend) FindConversationByPrompt(context.Context, string, time.Time, time.Duration) (string, error) {
 	return "", nil
 }

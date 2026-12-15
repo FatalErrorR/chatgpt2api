@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/basketikun/chatgpt2api/internal/pool"
@@ -20,6 +21,35 @@ const (
 	maxEditUploadThrottleRetries = 5
 	maxForbiddenRetries          = 3
 )
+
+// requestKeys numbers API requests (Python's id(request)), to tell 「此对话无法生图」 in different
+// requests from the same request retrying.
+var requestKeys atomic.Uint64
+
+// logAttempt is _log_attempt: how one attempt ended (success, wait, switch or finish) and why;
+// never the prompt or the whole token.
+func (g *Generator) logAttempt(index int, token, email, decision, reason string, err error, conversationID string, extra map[string]any) {
+	fields := map[string]any{"event": "image_attempt_outcome", "index": index, "token": pool.AnonymizeToken(token),
+		"account_email": email, "conversation_id": conversationID, "error_code": "", "code": "", "tool_invoked": nil,
+		"task_state": "", "decision": decision, "reason": reason}
+	var generation *GenerationError
+	var notStarted *NotStartedError
+	var tooLarge *InputTooLargeError
+	if errors.As(err, &generation) {
+		fields["code"] = generation.Code
+		fields["conversation_id"] = firstNonEmpty(conversationID, generation.ConversationID)
+	}
+	switch {
+	case errors.As(err, &notStarted):
+		fields["error_code"], fields["tool_invoked"], fields["task_state"] = notStarted.UpstreamCode, false, "none"
+	case errors.As(err, &tooLarge):
+		fields["error_code"], fields["tool_invoked"], fields["task_state"] = InputTooLargeCode, false, "none"
+	}
+	for key, value := range extra {
+		fields[key] = value
+	}
+	g.logEvent(fields)
+}
 
 // Accounts is the part of the account pool the retry loop uses.
 type Accounts interface {
@@ -137,12 +167,20 @@ func (g *Generator) attempt(ctx context.Context, token string, account pool.Acco
 // decide whether to switch accounts. Every path gives the account's slot back.
 func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index, total int) ([]Output, error) {
 	req = req.withDefaults()
+	if req.key == 0 {
+		req.key = requestKeys.Add(1)
+	}
 	var (
 		textReplyRetries, tlsRetries, connTimeoutRetries, pollTimeoutRetries    int
 		editUploadRetries, modelNotFoundRetries, forbiddenRetries, resetRetries int
+		notStartedSwitches, accountIssueSwitches                                int
 	)
 	triedUpload := map[string]bool{}
 	avoided := map[string]bool{}
+	// accounts switched away from after upstream did not start drawing: not picked again in this
+	// request (unlike avoided, not cleared when nothing else is free)
+	notStarted := map[string]bool{}
+	var lastNotStarted *NotStartedError
 	failoverEnabled := g.Settings.ImageFailoverEnabled() && req.PollTimeoutSecs == 0
 	failoverBudget := g.Settings.ImagePollTimeoutSecs()
 	forEdits := len(req.Images) > 0
@@ -168,11 +206,18 @@ func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index,
 		for token := range avoided {
 			filter.Excluded[token] = true
 		}
+		for token := range notStarted {
+			filter.Excluded[token] = true
+		}
 		token, err := g.Accounts.GetAvailableAccessToken(ctx, filter, forEdits)
 		if err != nil {
 			if len(avoided) > 0 {
 				avoided = map[string]bool{} // no account on another egress: fall back to the same one
 				continue
+			}
+			if lastNotStarted != nil {
+				// no untried account left: the last not-started reason says more than "no quota"
+				return nil, lastNotStarted
 			}
 			message := err.Error()
 			if message == "" {
@@ -186,14 +231,19 @@ func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index,
 		if failoverEnabled {
 			attemptWait = max(1, min(g.Settings.ImageFailoverSecs(), failoverBudget))
 			attemptReq.FailoverTimeoutSecs = attemptWait
+			attemptReq.TaskPollTimeoutSecs = failoverBudget
 		}
 		account := g.Accounts.GetAccount(token)
 		email = accountEmail(account)
 		res, err := g.attempt(ctx, token, account, attemptReq, index, total, email)
+		logAttempt := func(decision, reason string, extra map[string]any) {
+			g.logAttempt(index, token, email, decision, reason, err, res.lastConv, extra)
+		}
 		if err == nil {
 			switch {
 			case res.message:
 				g.Accounts.MarkImageResult(token, false)
+				logAttempt("finish", "returned_message", nil)
 				return res.outputs, nil
 			case !res.result:
 				g.Accounts.MarkImageResult(token, false)
@@ -208,13 +258,85 @@ func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index,
 				return res.outputs, nil
 			}
 			g.Accounts.MarkImageResult(token, true)
+			logAttempt("success", "image_returned", nil)
 			return res.outputs, nil
 		}
 
 		var timeout *PollTimeoutError
 		var policy *ContentPolicyError
 		var generation *GenerationError
+		var tooLarge *InputTooLargeError
+		var notStartedErr *NotStartedError
+		var upstreamTask *UpstreamTaskError
 		switch {
+		case errors.As(err, &tooLarge):
+			// the request itself is too long: every account would say the same; not the account's fault
+			g.Accounts.ReleaseImageSlot(token)
+			withAccount(&tooLarge.GenerationError, email)
+			logAttempt("finish", "input_too_large", nil)
+			return nil, tooLarge
+
+		case errors.As(err, &notStartedErr):
+			withAccount(&notStartedErr.GenerationError, email)
+			switch notStartedErr.Reason {
+			case "cannot_generate":
+				// this account cannot draw in this chat: one failure; paused only when it repeats
+				// across different requests
+				g.Accounts.MarkImageResult(token, false)
+				if noteCannotGenerate(firstNonEmpty(email, token), req.key, g.now()) {
+					g.Accounts.SidelineImageAccount(token, CannotGenerateCooldown)
+					logAttempt("sideline", "cannot_generate_repeated", map[string]any{"sideline_secs": int(CannotGenerateCooldown.Seconds())})
+				}
+			case "quota_exhausted":
+				// quota used up: no new image work until the reset; status and running work untouched
+				g.Accounts.ReleaseImageSlot(token)
+				reset := QuotaResetAfter(notStartedErr.UpstreamText, account, g.now())
+				g.Accounts.SidelineImageAccount(token, reset)
+				logAttempt("sideline", "quota_exhausted", map[string]any{"sideline_secs": int(reset.Seconds())})
+			default:
+				// text only or empty: most likely about this request, not an account failure
+				g.Accounts.ReleaseImageSlot(token)
+			}
+			notStarted[token] = true
+			lastNotStarted = notStartedErr
+			canSwitch := false
+			if notStartedErr.Reason == "cannot_generate" || notStartedErr.Reason == "quota_exhausted" {
+				if canSwitch = accountIssueSwitches < maxAccountIssueSwitches; canSwitch {
+					accountIssueSwitches++
+				}
+			} else if canSwitch = notStartedSwitches < maxNotStartedSwitches; canSwitch {
+				notStartedSwitches++
+			}
+			if canSwitch {
+				logAttempt("switch", "not_started:"+notStartedErr.Reason, nil)
+				continue
+			}
+			logAttempt("finish", "not_started:"+notStartedErr.Reason, nil)
+			return nil, notStartedErr
+
+		case errors.As(err, &upstreamTask):
+			// upstream's image service failing: not the account, not the prompt
+			g.Accounts.ReleaseImageSlot(token)
+			logAttempt("finish", "upstream_service_error", map[string]any{"error": truncateRunes(upstreamTask.Message, 200)})
+			message := truncateRunes(upstreamTask.Message, 200)
+			if message == "" {
+				message = "未知错误"
+			}
+			return nil, &GenerationError{Message: "上游生图服务出错：" + message + "，请稍后重试。", StatusCode: 502, ErrorType: "server_error",
+				Code: "upstream_service_error", AccountEmail: email, ConversationID: upstreamTask.ConversationID}
+
+		case errors.As(err, &timeout) && timeout.TaskStarted:
+			// upstream was drawing and the attempt already waited the rest of the budget on this
+			// account: no switch (that would draw a second time)
+			g.Accounts.MarkImageResult(token, false)
+			waited := timeout.WaitedSecs
+			if waited == 0 {
+				waited = failoverBudget
+			}
+			logAttempt("finish", "task_started_timeout", map[string]any{"waited_secs": waited})
+			return nil, &PollTimeoutError{Message: fmt.Sprintf("ChatGPT 生图超时：上游已经开始生成，同一个账号等了 %d 秒仍没有出图。为免重复生成没有换号，请稍后重试。", waited),
+				ConversationID: timeout.ConversationID, AccountEmail: email}
+
 		case errors.As(err, &timeout):
 			if failoverEnabled {
 				// 换号生成: the conversation got stuck, which is not the account's fault
@@ -223,9 +345,12 @@ func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index,
 					pollTimeoutRetries++
 					avoided[token] = true
 					g.Accounts.ReleaseImageSlot(token) // no result recorded, but the slot must come back
+					logAttempt("switch", "failover_timeout", map[string]any{"waited_secs": attemptWait, "budget_left_secs": failoverBudget,
+						"retry_count": pollTimeoutRetries})
 					continue
 				}
 				g.Accounts.MarkImageResult(token, false)
+				logAttempt("finish", "failover_exhausted", map[string]any{"retry_count": pollTimeoutRetries})
 				return nil, &PollTimeoutError{
 					Message: fmt.Sprintf("ChatGPT 生图超时：换了 %d 个账号，每个最多等 %d 秒都没有出图，上游可能正拥堵，请稍后重试。",
 						pollTimeoutRetries+1, g.Settings.ImageFailoverSecs()),
@@ -239,27 +364,36 @@ func (g *Generator) GenerateSingleImage(ctx context.Context, req Request, index,
 			if !res.emitted {
 				pollTimeoutRetries++
 				if pollTimeoutRetries <= maxPollTimeoutRetries {
+					logAttempt("switch", "poll_timeout", map[string]any{"retry_count": pollTimeoutRetries})
 					continue
 				}
+				logAttempt("finish", "poll_timeout_exhausted", map[string]any{"retry_count": pollTimeoutRetries})
 			}
 			return nil, timeout
 
 		case errors.As(err, &policy):
 			g.Accounts.MarkImageResult(token, false)
+			logAttempt("finish", "content_policy", map[string]any{"error": truncateRunes(policy.Message, 200)})
 			return nil, &GenerationError{Message: firstNonEmpty(policy.Message, "Image generation was rejected by upstream policy."), StatusCode: 400,
 				ErrorType: "invalid_request_error", Code: "content_policy_violation", AccountEmail: email, ConversationID: policy.ConversationID}
 
 		case errors.As(err, &generation):
 			g.Accounts.MarkImageResult(token, false)
 			withAccount(generation, email)
-			if IsModelTextReplyInsteadOfImage(generation.Message) && !res.delivered {
+			// the model answered with the image tool's parameter JSON and no image came: try an untried
+			// account. Only whether an image came back matters; progress events do not block it.
+			if IsModelTextReplyInsteadOfImage(generation.Message) && !res.result {
 				textReplyRetries++
+				notStarted[token] = true
 				if textReplyRetries <= maxTextReplyRetries {
+					logAttempt("switch", "text_reply_with_tool_params", map[string]any{"retry_count": textReplyRetries})
 					continue
 				}
+				logAttempt("finish", "text_reply_retries_exhausted", map[string]any{"retry_count": textReplyRetries})
 				return nil, &GenerationError{Message: "Image generation failed: the upstream model returned a text description instead of generating an image. Please try again later.",
 					StatusCode: 502, ErrorType: "server_error", Code: "upstream_text_reply", AccountEmail: email, ConversationID: generation.ConversationID}
 			}
+			logAttempt("finish", "generation_error", map[string]any{"error": truncateRunes(generation.Message, 200)})
 			return nil, generation
 		}
 
@@ -335,6 +469,7 @@ func (g *Generator) StreamWithPool(ctx context.Context, req Request) ([]Output, 
 	if strings.ToLower(req.OutputFormat) == "gif" && len(req.Images) > 0 {
 		return nil, NewGenerationError("GIF output is not supported for image edits")
 	}
+	req.key = requestKeys.Add(1)
 	if req.N <= 1 {
 		return g.GenerateSingleImage(ctx, req, 1, 1)
 	}
@@ -370,6 +505,14 @@ func (g *Generator) StreamWithPool(ctx context.Context, req Request) ([]Output, 
 		out = append(out, results[index]...)
 	}
 	if len(out) == 0 {
+		// every image failed: a clear error (400 input_too_large, 上游未启动生图, …) goes out as is,
+		// not wrapped into a 502
+		for index := 1; index <= req.N; index++ {
+			var generation *GenerationError
+			if errs[index] != nil && errors.As(errs[index], &generation) {
+				return nil, errs[index]
+			}
+		}
 		if last == "" {
 			last = "no account in the pool could generate images — check account quota and rate-limit status"
 		}

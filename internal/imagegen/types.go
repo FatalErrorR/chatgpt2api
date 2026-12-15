@@ -25,7 +25,12 @@ type Request struct {
 	PollTimeoutSecs int
 	// FailoverTimeoutSecs is set by the retry loop for one attempt (换号生成); 0 = None.
 	FailoverTimeoutSecs int
+	// TaskPollTimeoutSecs: once upstream is known to be drawing, wait up to this long on the same
+	// account (the rest of the 换号生成 budget; set by the retry loop); 0 = None.
+	TaskPollTimeoutSecs int
 	Progress            func(step string)
+	// key identifies one API request across its n images and attempts (Python's id(request)).
+	key uint64
 }
 
 func (r Request) withDefaults() Request {

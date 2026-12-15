@@ -16,26 +16,10 @@ import (
 	http "github.com/bogdanfinn/fhttp"
 )
 
-var contentPolicyKeywords = []string{
-	"内容政策", "防护限制", "违反", "moderation", "policy", "blocked",
-	"不能生成", "无法生成", "不能帮助", "无法帮助",
-	"裸体", "裸露", "色情", "性内容", "未成年",
-	"抱歉，我不能",
-}
-
-// IsContentPolicyError is _is_content_policy_error.
-func IsContentPolicyError(message string) bool {
-	if message == "" {
-		return false
-	}
-	lower := strings.ToLower(message)
-	for _, keyword := range contentPolicyKeywords {
-		if strings.Contains(lower, keyword) {
-			return true
-		}
-	}
-	return false
-}
+// IsContentPolicyError is _is_content_policy_error: the same whole-sentence judgement as the stream
+// text and the task list (imagegen.IsPolicyRefusal, utils/image_refusal.py). Before main ff67fe0 it
+// was a keyword list, so a reply merely mentioning 内容政策 or policy counted as a refusal.
+func IsContentPolicyError(message string) bool { return imagegen.IsPolicyRefusal(message) }
 
 var (
 	fileServiceRE = regexp.MustCompile(`file-service://([A-Za-z0-9_-]+)`)
@@ -128,6 +112,74 @@ type toolRecord struct {
 	createTime float64
 	files      []string
 	sediments  []string
+}
+
+// taskErrorAfterWait turns the task error read after the image wait timed out into the error to
+// raise: only a policy refusal is a content violation; any other task error is upstream's service
+// failing (「服务暂时不可用」), an ImageUpstreamTaskError.
+func taskErrorAfterWait(taskError, conversationID string) error {
+	if IsContentPolicyError(taskError) {
+		return &imagegen.ContentPolicyError{Message: taskError, ConversationID: conversationID}
+	}
+	return &imagegen.UpstreamTaskError{Message: taskError, ConversationID: conversationID}
+}
+
+// isImageToolCallMessage is _is_image_tool_call_message: the assistant's call to the image tool in
+// the conversation document — recipient other than all, content holding the parameter JSON with a
+// prompt (code execution and other tools also have a recipient, so the content decides).
+func isImageToolCallMessage(message map[string]any) bool {
+	author, _ := message["author"].(map[string]any)
+	role, _ := author["role"].(string)
+	recipient := strings.TrimSpace(fmt.Sprint(message["recipient"]))
+	if message["recipient"] == nil {
+		recipient = ""
+	}
+	if role != "assistant" || recipient == "" || recipient == "all" {
+		return false
+	}
+	content, _ := message["content"].(map[string]any)
+	parts := []any{content["text"]}
+	if list, ok := content["parts"].([]any); ok {
+		parts = append(parts, list...)
+	}
+	for _, part := range parts {
+		if text, ok := part.(string); ok && strings.Contains(text, `"prompt"`) {
+			return true
+		}
+	}
+	return false
+}
+
+// ConversationImageState is the conversation half of probe_image_task: the image ids already in
+// the conversation, and whether an image task is there at all (a tool record, the assistant's call
+// to the image tool, or a message marked async_task_type=image_gen).
+func (b *Backend) ConversationImageState(ctx context.Context, conversationID string) ([]string, []string, bool, error) {
+	conversation, err := b.getConversation(ctx, conversationID)
+	if err != nil {
+		return nil, nil, false, err
+	}
+	files, sediments, running := conversationImageState(conversation)
+	return files, sediments, running, nil
+}
+
+func conversationImageState(conversation map[string]any) ([]string, []string, bool) {
+	var files, sediments []string
+	running := false
+	for _, record := range imageToolRecords(conversation) {
+		running = true
+		files = addUnique(files, record.files...)
+		sediments = addUnique(sediments, record.sediments...)
+	}
+	mapping, _ := conversation["mapping"].(map[string]any)
+	for _, node := range mapping {
+		nodeMap, _ := node.(map[string]any)
+		message, _ := nodeMap["message"].(map[string]any)
+		metadata, _ := message["metadata"].(map[string]any)
+		if isImageToolCallMessage(message) || metadata["async_task_type"] == "image_gen" {
+			running = true
+		}
+	}
+	return files, sediments, running
 }
 
 // imageToolRecords is _extract_image_tool_records, sorted by create time.
@@ -392,7 +444,7 @@ func (b *Backend) ResolveImageURLs(ctx context.Context, conversationID string, f
 			var timedOut *pollTimeout
 			if errors.As(err, &timedOut) && len(files) == 0 && len(sediments) == 0 {
 				if timedOut.taskError != "" {
-					return nil, &imagegen.ContentPolicyError{Message: timedOut.taskError, ConversationID: conversationID}
+					return nil, taskErrorAfterWait(timedOut.taskError, conversationID)
 				}
 				return nil, &timedOut.PollTimeoutError
 			}

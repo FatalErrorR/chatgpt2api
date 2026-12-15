@@ -318,6 +318,11 @@ type State struct {
 	Blocked        bool
 	ToolInvoked    *bool
 	TurnUseCase    string
+	// upstream's structured error in the SSE, e.g. {"error": "你提交的消息过长…", "error_code": "input_too_large"}
+	ErrorCode    string
+	ErrorMessage string
+	// a message of the image tool appeared in the SSE: upstream started drawing
+	ImageToolCalled bool
 }
 
 // Update is update_conversation_state: take ids only from image context, never from the user's
@@ -346,6 +351,15 @@ func (s *State) Update(payload string, event map[string]any) {
 		if id := asString(value["conversation_id"]); id != "" {
 			s.ConversationID = id
 		}
+	}
+	if code, ok := event["error_code"].(string); ok && strings.TrimSpace(code) != "" {
+		s.ErrorCode = strings.TrimSpace(code)
+	}
+	if message, ok := event["error"].(string); ok && strings.TrimSpace(message) != "" {
+		s.ErrorMessage = strings.TrimSpace(message)
+	}
+	if IsImageToolEvent(event) {
+		s.ImageToolCalled = true
 	}
 	if event["type"] == "moderation" {
 		if moderation := asMap(event["moderation_response"]); moderation != nil && moderation["blocked"] == true {
