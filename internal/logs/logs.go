@@ -7,12 +7,16 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"log"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
 
 	"gorm.io/gorm"
+
+	"github.com/basketikun/chatgpt2api/internal/pyval"
 	"gorm.io/gorm/clause"
 )
 
@@ -47,6 +51,7 @@ func (DailyCount) TableName() string { return "compat_image_output_counts" }
 type Service struct {
 	db      *gorm.DB
 	now     func() time.Time
+	loc     *time.Location // server-local zone of the time column; nil = time.Local
 	lastSeq atomic.Int64
 
 	// Daily image counts are added up in memory and written by one goroutine: every successful
@@ -230,30 +235,166 @@ func (e Entry) Item() map[string]any {
 	return map[string]any{"id": e.ID, "time": e.Time, "type": e.Type, "summary": e.Summary, "detail": detail}
 }
 
-// List is log_service.list: the newest matching entries (type, and day range on the time's date).
-func (s *Service) List(kind, startDate, endDate string, limit int) ([]map[string]any, error) {
-	if limit <= 0 {
+// ListLimit is LOG_LIST_LIMIT: the logs page gets at most this many, newest first.
+const ListLimit = 200
+
+// errorStatuses are ERROR_STATUSES: failed calls, accounts marked 异常, failed operations; a detail
+// with an error counts too.
+var errorStatuses = map[string]bool{"failed": true, "异常": true, "失败": true}
+
+// IsErrorLog is is_error_log.
+func IsErrorLog(item map[string]any) bool {
+	detail, ok := item["detail"].(map[string]any)
+	if !ok {
+		return false
+	}
+	status, _ := detail["status"].(string)
+	return pyval.Truthy(detail["error"]) || errorStatuses[status]
+}
+
+// SearchText is log_search_text: the summary and every value in the detail (not field names), lower case.
+func SearchText(item map[string]any) string {
+	summary, _ := item["summary"].(string)
+	parts := []string{summary}
+	var walk func(value any)
+	walk = func(value any) {
+		switch v := value.(type) {
+		case map[string]any:
+			for _, child := range v {
+				walk(child)
+			}
+		case []any:
+			for _, child := range v {
+				walk(child)
+			}
+		case nil:
+		case string:
+			parts = append(parts, v)
+		case bool:
+			parts = append(parts, map[bool]string{true: "True", false: "False"}[v])
+		case json.Number:
+			parts = append(parts, v.String())
+		default:
+			parts = append(parts, fmt.Sprint(v))
+		}
+	}
+	walk(item["detail"])
+	return strings.ToLower(strings.Join(parts, "\n"))
+}
+
+// Filter is what /api/logs asks for.
+type Filter struct {
+	Type      string
+	StartDate string // UTC+8 days, as the page shows them
+	EndDate   string
+	ErrorOnly bool
+	Keyword   string
+	Limit     int
+}
+
+// utc8DayStartLocal is _utc8_day_start_as_server_local: 00:00 of a UTC+8 day as the server-local
+// "YYYY-MM-DD HH:MM:SS" the time column holds; "" when the date is not one.
+func (s *Service) utc8DayStartLocal(day string, offsetDays int) string {
+	at, err := time.ParseInLocation("2006-01-02", day, beijing)
+	if err != nil {
+		return ""
+	}
+	return at.AddDate(0, 0, offsetDays).In(s.location()).Format("2006-01-02 15:04:05")
+}
+
+func (s *Service) location() *time.Location {
+	if s.loc != nil {
+		return s.loc
+	}
+	return time.Local
+}
+
+// escapeLike escapes LIKE wildcards with "!".
+func escapeLike(text string) string {
+	return strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(text)
+}
+
+// List is log_service.list for the logs page (main 3f872bd, dcc76ae): the newest matching entries.
+// Days are UTC+8 days (times are stored in server-local time). ErrorOnly keeps errors (IsErrorLog);
+// Keyword is case-insensitive over the summary and the detail's values. The SQL narrows the rows
+// first (a substring that every match must contain); the exact rules run on what comes back, in
+// batches, until Limit matches.
+func (s *Service) ListFiltered(f Filter) ([]map[string]any, error) {
+	if f.Limit <= 0 {
 		return []map[string]any{}, nil
 	}
 	query := s.db.Model(&Entry{})
-	if kind != "" {
-		query = query.Where("type = ?", kind)
+	if f.Type != "" {
+		query = query.Where("type = ?", f.Type)
 	}
-	if startDate != "" {
-		query = query.Where("time >= ?", startDate)
+	if f.StartDate != "" {
+		if local := s.utc8DayStartLocal(f.StartDate, 0); local != "" {
+			query = query.Where("time >= ?", local)
+		} else {
+			query = query.Where("time >= ?", f.StartDate)
+		}
 	}
-	if endDate != "" {
-		query = query.Where("time < ?", endDate+"~") // the whole end day: "~" sorts after any time text
+	if f.EndDate != "" {
+		if local := s.utc8DayStartLocal(f.EndDate, 1); local != "" {
+			query = query.Where("time < ?", local)
+		} else {
+			query = query.Where("time < ?", f.EndDate+"~") // the whole end day: "~" sorts after any time text
+		}
 	}
-	var rows []Entry
-	if err := query.Order("seq DESC").Limit(limit).Find(&rows).Error; err != nil {
-		return nil, err
+	needle := strings.ToLower(strings.TrimSpace(f.Keyword))
+	if needle != "" {
+		// the detail column is JSON: quotes, backslashes and <>& are escaped there, so look for the
+		// escaped spelling in it and the plain one in the summary
+		raw, _ := json.Marshal(needle)
+		escaped := string(raw[1 : len(raw)-1])
+		query = query.Where("(LOWER(summary) LIKE ? ESCAPE '!' OR LOWER(detail) LIKE ? ESCAPE '!')",
+			"%"+escapeLike(needle)+"%", "%"+escapeLike(escaped)+"%")
 	}
-	items := make([]map[string]any, 0, len(rows))
-	for _, row := range rows {
-		items = append(items, row.Item())
+	if f.ErrorOnly {
+		markers := []string{`"error"`, `"failed"`, `"异常"`, `"失败"`}
+		conditions := make([]string, len(markers))
+		args := make([]any, len(markers))
+		for i, marker := range markers {
+			conditions[i] = "detail LIKE ?"
+			args[i] = "%" + marker + "%"
+		}
+		query = query.Where("("+strings.Join(conditions, " OR ")+")", args...)
 	}
-	return items, nil
+	items := []map[string]any{}
+	const batch = 500
+	var before int64
+	for first := true; ; first = false {
+		page := query.Session(&gorm.Session{})
+		if !first {
+			page = page.Where("seq < ?", before)
+		}
+		var rows []Entry
+		if err := page.Order("seq DESC").Limit(batch).Find(&rows).Error; err != nil {
+			return nil, err
+		}
+		for _, row := range rows {
+			item := row.Item()
+			if f.ErrorOnly && !IsErrorLog(item) {
+				continue
+			}
+			if needle != "" && !strings.Contains(SearchText(item), needle) {
+				continue
+			}
+			items = append(items, item)
+			if len(items) >= f.Limit {
+				return items, nil
+			}
+		}
+		if len(rows) < batch {
+			return items, nil
+		}
+		before = rows[len(rows)-1].Seq
+	}
+}
+
+// List keeps the old call: type and day range only.
+func (s *Service) List(kind, startDate, endDate string, limit int) ([]map[string]any, error) {
+	return s.ListFiltered(Filter{Type: kind, StartDate: startDate, EndDate: endDate, Limit: limit})
 }
 
 // Delete removes entries by id and reports how many existed.

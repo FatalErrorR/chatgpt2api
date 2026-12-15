@@ -1,8 +1,11 @@
 package logs
 
 import (
+	"fmt"
+	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -12,13 +15,42 @@ import (
 
 // Ported from test/test_image_output_counts.py.
 
-func newService(t *testing.T) *Service {
+// openRepo is SQLite, or a fresh PostgreSQL database per test when C2A_TEST_POSTGRES_URL is set
+// (an admin URL such as postgres://c2a:c2a@127.0.0.1:55432/c2a?sslmode=disable), dropped afterwards.
+func openRepo(t *testing.T) *repository.Repository {
 	t.Helper()
-	repo, err := repository.Open("sqlite:///" + filepath.Join(t.TempDir(), "logs.db"))
+	admin := os.Getenv("C2A_TEST_POSTGRES_URL")
+	if admin == "" {
+		repo, err := repository.Open("sqlite:///" + filepath.Join(t.TempDir(), "logs.db"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { repo.Close() })
+		return repo
+	}
+	adminRepo, err := repository.Open(admin)
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { repo.Close() })
+	name := fmt.Sprintf("c2a_logs_test_%d", time.Now().UnixNano())
+	if err := adminRepo.DB().Exec("CREATE DATABASE " + name).Error; err != nil {
+		t.Fatal(err)
+	}
+	repo, err := repository.Open(strings.Replace(admin, "/c2a?", "/"+name+"?", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		repo.Close()
+		adminRepo.DB().Exec("DROP DATABASE IF EXISTS " + name + " WITH (FORCE)")
+		adminRepo.Close()
+	})
+	return repo
+}
+
+func newService(t *testing.T) *Service {
+	t.Helper()
+	repo := openRepo(t)
 	if err := Migrate(repo.DB()); err != nil {
 		t.Fatal(err)
 	}

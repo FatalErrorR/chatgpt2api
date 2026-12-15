@@ -6,17 +6,27 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+
+	"github.com/basketikun/chatgpt2api/internal/logs"
 )
 
 // registerLogs is the /api/logs routes of api/system.py.
 func registerLogs(admin *gin.RouterGroup, d *Deps) {
+	// errors=true: errors only; q: a keyword (account, error, model, prompt…, any case). The newest
+	// limit entries at most.
 	admin.GET("/api/logs", func(c *gin.Context) {
-		items, err := d.Logs.List(strings.TrimSpace(c.Query("type")), strings.TrimSpace(c.Query("start_date")), strings.TrimSpace(c.Query("end_date")), 200)
+		errorsOnly, ok := queryBool(c, "errors")
+		if !ok {
+			return
+		}
+		keyword := []rune(strings.TrimSpace(c.Query("q")))
+		items, err := d.Logs.ListFiltered(logs.Filter{Type: strings.TrimSpace(c.Query("type")), StartDate: strings.TrimSpace(c.Query("start_date")),
+			EndDate: strings.TrimSpace(c.Query("end_date")), ErrorOnly: errorsOnly, Keyword: string(keyword[:min(len(keyword), 200)]), Limit: logs.ListLimit})
 		if err != nil {
 			abortDetail(c, http.StatusInternalServerError, err.Error())
 			return
 		}
-		c.JSON(http.StatusOK, gin.H{"items": items})
+		c.JSON(http.StatusOK, gin.H{"items": items, "limit": logs.ListLimit})
 	})
 	admin.GET("/api/logs/image-counts", func(c *gin.Context) {
 		counts, err := d.Logs.ImageOutputCounts(time.Now())
