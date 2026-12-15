@@ -98,7 +98,10 @@ const [base, key, out] = process.argv.slice(2);
     await dialogClosed();
     const moved = (await api("GET", "/api/accounts")).items.filter((account) => before.has(account.access_token) && before.get(account.access_token) !== account.proxy);
     expect(planned === 1 && moved.length === 1, `planned ${planned}, moved ${moved.length}`);
-    expect(isTunnel(moved[0].proxy), `moved to ${String(moved[0].proxy).replace(/\/\/[^@]*@/, "//***@")}`);
+    // since main b080074 only accounts that send requests count as load, so a mock proxy whose
+    // accounts are all 异常 ties with the empty tunnel proxies and may win: check the move itself
+    const target = (await api("GET", "/api/proxies")).items.find((proxy) => proxy.url === moved[0].proxy);
+    expect(target && !target.disabled && moved[0].proxy !== before.get(moved[0].access_token), "moved to another enabled proxy");
   });
 
   // C3: proxies: batch add, check and clean
@@ -169,7 +172,8 @@ const [base, key, out] = process.argv.slice(2);
   await step("09-images-delete-by-date-preview", async () => {
     await page.getByRole("button", { name: "存储" }).click();
     await page.getByText("按日期删除…").click();
-    await page.locator('input[type="date"]').fill("2026-11-05");
+    // 15 days back: the mock images span the last 20 days (relative to today)
+    await page.locator('input[type="date"]').fill(new Date(Date.now() - 15 * 86400e3).toISOString().slice(0, 10));
     await page.getByText(/将删除 [\d,]+ 张图片/).waitFor({ timeout: 30000 });
   });
   await step("10-images-delete-by-date-done", async () => {
@@ -196,6 +200,25 @@ const [base, key, out] = process.argv.slice(2);
     expect((await toggle.getAttribute("data-state")) === "checked", "toggle checked after reload");
     expect((await page.getByLabel("换号前等待秒数").inputValue()) === "90", "90 seconds after reload");
     await toggle.scrollIntoViewIfNeeded();
+  });
+
+  // C3: the logs page filters (main dcc76ae): errors only and a keyword search, checked against the API
+  await step("12-logs-errors-and-search", async () => {
+    await page.goto(base + "/logs/");
+    await settle();
+    const errorsOnly = page.waitForResponse((r) => r.url().includes("/api/logs?") && r.url().includes("errors=true"));
+    await page.getByText("只看错误", { exact: true }).first().click();
+    const shown = await (await errorsOnly).json();
+    expect(shown.items.length > 0, "errors-only shows something on the mock data");
+    const isError = (item) => Boolean(item.detail && (item.detail.error || ["failed", "异常", "失败"].includes(item.detail.status)));
+    expect(shown.items.every(isError), "every row shown is an error");
+    const keyword = String(shown.items[0].detail.error || shown.items[0].detail.status).slice(0, 12);
+    const searched = page.waitForResponse((r) => r.url().includes("/api/logs?") && r.url().includes("q="));
+    await page.getByPlaceholder("回车搜索：账号、错误、提示词").fill(keyword);
+    await page.keyboard.press("Enter");
+    const found = await (await searched).json();
+    const reread = await api("GET", `/api/logs?errors=true&q=${encodeURIComponent(keyword)}`);
+    expect(found.items.length > 0 && found.items.length === reread.items.length, `search "${keyword}": page ${found.items.length}, API ${reread.items.length}`);
   });
 
   // C2: every page in dark mode

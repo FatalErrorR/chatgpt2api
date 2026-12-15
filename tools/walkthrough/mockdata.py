@@ -20,7 +20,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 rnd = random.Random(20261120)
-NOW = datetime(2026, 11, 20, 18, 0, 0)
+# relative to today: the servers clean images by retention days at startup, so data dated to a fixed
+# day goes stale (on 2026-12-15 every image before 11-15 was already gone and delete-by-date had nothing)
+NOW = datetime.now().replace(hour=18, minute=0, second=0, microsecond=0)
 
 
 def png(seed: int, w: int = 48, h: int = 32) -> bytes:
