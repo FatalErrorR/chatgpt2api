@@ -417,7 +417,8 @@ func (s *Service) ListDueLimitedTokens(now time.Time) []string {
 	}
 	return out
 }
-func (s *Service) ListNormalTokens() []string  { return s.tokensWithStatus(StatusNormal) }
+
+func (s *Service) ListNormalTokens() []string { return s.tokensWithStatus(StatusNormal) }
 
 // ---- image account selection ----
 
