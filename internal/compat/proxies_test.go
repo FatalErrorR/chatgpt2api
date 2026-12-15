@@ -443,3 +443,109 @@ func TestColonProxyOnAnAccountIsMaskedInTheList(t *testing.T) {
 		t.Fatalf("reason %v", reason)
 	}
 }
+
+// Ported from IdleAccountTests (test_proxy_reassign.py, main b080074): abnormal (异常) and disabled
+// (禁用) accounts send no requests and take no place on a proxy — distribution, the cap and moves
+// count the other accounts only.
+
+func (h *harness) setStatus(token, status string) {
+	h.deps.Pool.UpdateAccount(token, pool.Account{"status": status}, true)
+}
+
+func (h *harness) entry(address string) map[string]any {
+	for _, entry := range h.deps.ProxyOps.Entries() {
+		if entry["key"] == proxylist.Key(address) {
+			return entry
+		}
+	}
+	return nil
+}
+
+func activeCounts(entry map[string]any) [2]int {
+	return [2]int{entry["account_count"].(int), entry["active_account_count"].(int)}
+}
+
+func targetBeforeAfter(result map[string]any) map[string][2]int {
+	out := map[string][2]int{}
+	for _, raw := range result["targets"].([]any) {
+		target := raw.(map[string]any)
+		out[target["label"].(string)] = [2]int{int(target["before"].(float64)), int(target["after"].(float64))}
+	}
+	return out
+}
+
+func TestImportIgnoresIdleAccountsWhenBalancingAndCapping(t *testing.T) {
+	h := newHarness(t, map[string]any{"proxy_max_accounts": 2})
+	h.seed([]layoutItem{{pA, 3}, {pB, 1}}, nil, nil)
+	h.setStatus("t0-0", pool.StatusAbnormal)
+	h.setStatus("t0-1", pool.StatusDisabled)
+	// A has 1 account taking a place (2 are 异常 / 禁用), B has 1: a tie goes to A first (submit
+	// order), then B once A holds 2
+	h.post("/api/accounts", map[string]any{"tokens": []string{"n1", "n2"}, "distribute_proxies": []string{pA, pB}}, 200)
+	if h.deps.Pool.GetAccount("n1")["proxy"] != pA || h.deps.Pool.GetAccount("n2")["proxy"] != pB {
+		t.Fatalf("%v %v", h.deps.Pool.GetAccount("n1")["proxy"], h.deps.Pool.GetAccount("n2")["proxy"])
+	}
+	if activeCounts(h.entry(pA)) != [2]int{4, 2} || activeCounts(h.entry(pB)) != [2]int{2, 2} {
+		t.Fatalf("A %v B %v", activeCounts(h.entry(pA)), activeCounts(h.entry(pB)))
+	}
+	out := h.post("/api/accounts", map[string]any{"tokens": []string{"n3"}, "distribute_proxies": []string{pA, pB}}, 400)
+	if !strings.Contains(detailError(out), "还差 1 个位置") {
+		t.Fatalf("%v", out)
+	}
+}
+
+func TestAProxyFullOfDeadAccountsGetsNewAccountsFirst(t *testing.T) {
+	h := newHarness(t)
+	h.seed([]layoutItem{{pA, 3}, {pB, 1}}, nil, nil)
+	for _, token := range []string{"t0-0", "t0-1", "t0-2"} {
+		h.setStatus(token, pool.StatusAbnormal)
+	}
+	h.post("/api/accounts", map[string]any{"tokens": []string{"n1"}, "distribute_proxies": []string{pB, pA}}, 200)
+	if h.deps.Pool.GetAccount("n1")["proxy"] != pA {
+		t.Fatalf("%v", h.deps.Pool.GetAccount("n1")["proxy"])
+	}
+}
+
+func TestRetireMovesIdleAccountsWithoutUsingCapacity(t *testing.T) {
+	h := newHarness(t, map[string]any{"proxy_max_accounts": 1})
+	h.seed([]layoutItem{{pA, 3}, {pB, 1}}, []string{pC}, nil)
+	h.setStatus("t0-1", pool.StatusAbnormal)
+	h.setStatus("t0-2", pool.StatusDisabled)
+	// only one account taking a place needs room (C is empty); the 异常 / 禁用 two move along, uncapped
+	result := h.post("/api/proxies/retire", map[string]any{"urls": []string{pA}, "dry_run": false}, 200)
+	if result["moved"] != float64(3) || result["disabled"] != float64(1) {
+		t.Fatalf("moved %v disabled %v", result["moved"], result["disabled"])
+	}
+	if h.deps.Pool.GetAccount("t0-0")["proxy"] != pC {
+		t.Fatalf("t0-0 on %v", h.deps.Pool.GetAccount("t0-0")["proxy"])
+	}
+	if !reflect.DeepEqual(h.counts(), keyCounts(pB, 2, pC, 2)) {
+		t.Fatalf("counts %v", h.counts())
+	}
+	if got := targetBeforeAfter(result); !reflect.DeepEqual(got, map[string][2]int{"10.0.0.2:1000": {1, 1}, "10.0.0.3:1000": {0, 1}}) {
+		t.Fatalf("targets %v", got)
+	}
+	if h.entry(pB)["active_account_count"] != 1 || h.entry(pC)["active_account_count"] != 1 {
+		t.Fatalf("B %v C %v", h.entry(pB)["active_account_count"], h.entry(pC)["active_account_count"])
+	}
+}
+
+func TestTargetsCountAccountsThatStayPut(t *testing.T) {
+	h := newHarness(t)
+	h.seed([]layoutItem{{pA, 2}, {pB, 1}}, nil, nil)
+	// A and B emptied and split again: t0-0 stays on A, t0-1 goes to B, t1-0 to A. A ends with 2
+	// (the staying one included), B with 1
+	body := map[string]any{"tokens": []string{"t0-0", "t0-1", "t1-0"}, "proxies": []string{pA, pB}, "dry_run": true}
+	plan := h.post("/api/accounts/reassign-proxy", body, 200)
+	if plan["unchanged"] != float64(1) {
+		t.Fatalf("unchanged %v", plan["unchanged"])
+	}
+	if got := targetBeforeAfter(plan); !reflect.DeepEqual(got, map[string][2]int{"10.0.0.1:1000": {2, 2}, "10.0.0.2:1000": {1, 1}}) {
+		t.Fatalf("targets %v", got)
+	}
+	body["dry_run"] = false
+	h.post("/api/accounts/reassign-proxy", body, 200)
+	if !reflect.DeepEqual(h.counts(), keyCounts(pA, 2, pB, 1)) {
+		t.Fatalf("counts %v", h.counts())
+	}
+}

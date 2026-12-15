@@ -79,7 +79,7 @@ func TestListSeedsAccountProxiesAndKeepsNames(t *testing.T) {
 	l, docs := newList(t)
 	l.Add(B, "美西")
 	c, order := counts(A, 2, B, 1)
-	items := l.Entries(c, order)
+	items := l.Entries(c, nil, order)
 	got := [][3]any{}
 	for _, item := range items {
 		got = append(got, [3]any{item["url"], item["name"], item["account_count"]})
@@ -88,7 +88,7 @@ func TestListSeedsAccountProxiesAndKeepsNames(t *testing.T) {
 		t.Fatalf("items %v", got)
 	}
 	reloaded, _ := New(docs)
-	again := reloaded.Entries(none(), nil)
+	again := reloaded.Entries(none(), nil, nil)
 	if len(again) != 2 || again[0]["name"] != "美西" || again[1]["url"] != A {
 		t.Fatalf("reloaded %v", again)
 	}
@@ -106,7 +106,7 @@ func TestRenameAddAndDeleteRules(t *testing.T) {
 		t.Fatal("blank accepted")
 	}
 	l.Rename(A, " 主力 ")
-	if l.Entries(none(), nil)[0]["name"] != "主力" {
+	if l.Entries(none(), nil, nil)[0]["name"] != "主力" {
 		t.Fatal("rename")
 	}
 	if err := l.Delete(A, map[string]int{A: 2}); err == nil || !strings.Contains(err.Error(), "2 个账号") {
@@ -115,7 +115,7 @@ func TestRenameAddAndDeleteRules(t *testing.T) {
 	if err := l.Delete(A, map[string]int{B: 1}); err != nil {
 		t.Fatal(err)
 	}
-	if len(l.Entries(none(), nil)) != 0 {
+	if len(l.Entries(none(), nil, nil)) != 0 {
 		t.Fatal("not deleted")
 	}
 }
@@ -135,7 +135,7 @@ func TestFailuresMarkAbnormalAndSuccessRecovers(t *testing.T) {
 		t.Fatal("did not recover")
 	}
 	c, order := counts(A, 1)
-	health := l.Entries(c, order)[0]["health"].(map[string]any)
+	health := l.Entries(c, nil, order)[0]["health"].(map[string]any)
 	if health["failures"] != FailureThreshold || health["successes"] != 1 || health["last_error"] != "boom" {
 		t.Fatalf("health %v", health)
 	}
@@ -194,7 +194,7 @@ func TestSpellingsOfOneProxyShareEntryHealthAndLoad(t *testing.T) {
 	}
 	l.failTimes("socks5h://3.3.3.3:1080", FailureThreshold)
 	c, order := counts("socks5://3.3.3.3:1080", 1, "socks5h://3.3.3.3:1080", 2)
-	items := l.Entries(c, order)
+	items := l.Entries(c, nil, order)
 	if len(items) != 1 || items[0]["url"] != C || items[0]["account_count"] != 3 || !items[0]["health"].(map[string]any)["abnormal"].(bool) {
 		t.Fatalf("items %v", items)
 	}

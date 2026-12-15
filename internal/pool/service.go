@@ -724,13 +724,27 @@ func (s *Service) MarkTextUsed(token string) {
 
 // ---- proxies ----
 
+// OccupiesProxySlot is occupies_proxy_slot: abnormal (异常) and disabled (禁用) accounts send no
+// requests, so they take no place on a proxy — distribution, the per-proxy cap and moves count the
+// rest only (main b080074).
+func OccupiesProxySlot(account map[string]any) bool {
+	status, _ := account["status"].(string)
+	return status != StatusAbnormal && status != StatusDisabled
+}
+
 // ProxyAccountCounts counts the accounts on each configured proxy.
-func (s *Service) ProxyAccountCounts() map[string]int {
+func (s *Service) ProxyAccountCounts() map[string]int { return s.proxyAccountCounts(false) }
+
+// ProxyActiveAccountCounts is proxy_active_account_counts: only accounts that take a place.
+func (s *Service) ProxyActiveAccountCounts() map[string]int { return s.proxyAccountCounts(true) }
+
+func (s *Service) proxyAccountCounts(activeOnly bool) map[string]int {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	counts := map[string]int{}
 	for _, token := range s.order {
-		if proxy := str(s.items[token]["proxy"]); proxy != "" {
+		account := s.items[token]
+		if proxy := str(account["proxy"]); proxy != "" && (!activeOnly || OccupiesProxySlot(account)) {
 			counts[proxy]++
 		}
 	}

@@ -231,8 +231,14 @@ func (l *List) healthView(address string) map[string]any {
 }
 
 // Entries is list_entries: the list, with proxies used by accounts but not listed added (unnamed).
-func (l *List) Entries(accountCounts map[string]int, accountOrder []string) []map[string]any {
+// account_count is every account on the proxy; active_account_count only those that take a place
+// (not 异常 / 禁用). Without activeCounts the two are the same.
+func (l *List) Entries(accountCounts, activeCounts map[string]int, accountOrder []string) []map[string]any {
 	counts := countsByKey(accountCounts)
+	active := counts
+	if activeCounts != nil {
+		active = countsByKey(activeCounts)
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	added := false
@@ -249,7 +255,8 @@ func (l *List) Entries(accountCounts map[string]int, accountOrder []string) []ma
 	for _, entry := range l.entries {
 		out = append(out, map[string]any{
 			"url": entry.URL, "name": entry.Name, "disabled": entry.Disabled, "key": Key(entry.URL),
-			"masked_url": MaskURL(entry.URL), "account_count": counts[Key(entry.URL)], "health": l.healthView(entry.URL),
+			"masked_url": MaskURL(entry.URL), "account_count": counts[Key(entry.URL)], "active_account_count": active[Key(entry.URL)],
+			"health": l.healthView(entry.URL),
 		})
 	}
 	return out

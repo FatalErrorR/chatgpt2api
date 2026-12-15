@@ -42,12 +42,13 @@ type Ops struct {
 
 // Entries is the proxy list with account counts (the GET /api/proxies items).
 func (o *Ops) Entries() []map[string]any {
-	return o.List.Entries(o.Pool.ProxyAccountCounts(), o.Pool.ProxiesInOrder())
+	return o.List.Entries(o.Pool.ProxyAccountCounts(), o.Pool.ProxyActiveAccountCounts(), o.Pool.ProxiesInOrder())
 }
 
-// Reserve hands out proxies for new accounts under the per-proxy cap.
+// Reserve hands out proxies for new accounts under the per-proxy cap; load and cap count only the
+// accounts that take a place (not 异常 / 禁用).
 func (o *Ops) Reserve(candidates []string, count int) ([]string, error) {
-	return o.List.Reserve(candidates, count, o.Pool.ProxyAccountCounts, o.Settings.ProxyMaxAccounts())
+	return o.List.Reserve(candidates, count, o.Pool.ProxyActiveAccountCounts, o.Settings.ProxyMaxAccounts())
 }
 
 // Release gives back reserved places.
@@ -78,6 +79,7 @@ func (o *Ops) snapshot() ([]map[string]any, []pool.Account) {
 func keyOf(entry map[string]any) string    { text, _ := entry["key"].(string); return text }
 func urlOf(entry map[string]any) string    { text, _ := entry["url"].(string); return text }
 func countOf(entry map[string]any) int     { n, _ := entry["account_count"].(int); return n }
+func activeOf(entry map[string]any) int    { n, _ := entry["active_account_count"].(int); return n }
 func disabledOf(entry map[string]any) bool { b, _ := entry["disabled"].(bool); return b }
 func abnormalOf(entry map[string]any) bool {
 	health, _ := entry["health"].(map[string]any)
@@ -112,10 +114,22 @@ func (o *Ops) plan(move []pool.Account, entries []map[string]any, targetKeys map
 	if len(move) > 0 && len(candidates) == 0 {
 		return nil, ErrReassign("没有可用的代理接收这些账号（代理都已停用、异常或被排除），先添加或启用代理")
 	}
-	leaving := map[string]int{}
+	// load and cap count only accounts that take a place (not 异常 / 禁用), as import does
+	var activeMoves, idleMoves []pool.Account
+	for _, account := range move {
+		if pool.OccupiesProxySlot(account) {
+			activeMoves = append(activeMoves, account)
+		} else {
+			idleMoves = append(idleMoves, account)
+		}
+	}
+	leaving, allLeaving := map[string]int{}, map[string]int{}
 	for _, account := range move {
 		if key := strOf(account["proxy_key"]); key != "" {
-			leaving[key]++
+			allLeaving[key]++
+			if pool.OccupiesProxySlot(account) {
+				leaving[key]++
+			}
 		}
 	}
 	reserved := o.List.ReservedCounts()
@@ -125,26 +139,47 @@ func (o *Ops) plan(move []pool.Account, entries []map[string]any, targetKeys map
 	keyByURL := map[string]string{}
 	for i, entry := range candidates {
 		options[i] = urlOf(entry)
-		loads[urlOf(entry)] = countOf(entry) - leaving[keyOf(entry)] + reserved[keyOf(entry)]
+		loads[urlOf(entry)] = activeOf(entry) - leaving[keyOf(entry)] + reserved[keyOf(entry)]
 		keyByURL[urlOf(entry)] = keyOf(entry)
 	}
-	picks, err := proxylist.PickLeastLoaded(options, loads, len(move), maxPer)
+	picks, err := proxylist.PickLeastLoaded(options, loads, len(activeMoves), maxPer)
 	if err != nil {
 		return nil, err
 	}
+	// idle accounts must leave too (or they stay on a proxy being retired) but take no place: to the
+	// proxies with the fewest accounts in total, without the cap
+	gained := map[string]int{}
+	for _, url := range picks {
+		gained[url]++
+	}
+	totals := map[string]int{}
+	for _, entry := range candidates {
+		totals[urlOf(entry)] = countOf(entry) - allLeaving[keyOf(entry)] + gained[urlOf(entry)]
+	}
+	idlePicks, err := proxylist.PickLeastLoaded(options, totals, len(idleMoves), 0)
+	if err != nil {
+		return nil, err
+	}
+	picks = append(picks, idlePicks...)
 	plan := &Plan{Moves: []map[string]any{}, Targets: []map[string]any{}, MaxPerProxy: maxPer}
+	// received: accounts that take a place and end up on the target, staying ones included; the
+	// targets' before / after count those only
 	received := map[string]int{}
 	receivedOrder := []string{}
-	for i, account := range move {
+	seen := map[string]bool{}
+	for i, account := range append(activeMoves, idleMoves...) {
 		target := keyByURL[picks[i]]
+		if pool.OccupiesProxySlot(account) {
+			received[target]++
+		}
 		if strOf(account["proxy_key"]) == target {
 			plan.Unchanged++
 			continue
 		}
-		if received[target] == 0 {
+		if !seen[target] {
+			seen[target] = true
 			receivedOrder = append(receivedOrder, target)
 		}
-		received[target]++
 		from := "清单外代理"
 		if source := byKey[strOf(account["proxy_key"])]; source != nil && strOf(account["proxy_key"]) != "" {
 			from = label(source)
@@ -157,7 +192,7 @@ func (o *Ops) plan(move []pool.Account, entries []map[string]any, targetKeys map
 	}
 	for _, key := range receivedOrder {
 		plan.Targets = append(plan.Targets, map[string]any{
-			"key": key, "label": label(byKey[key]), "before": countOf(byKey[key]), "after": countOf(byKey[key]) - leaving[key] + received[key],
+			"key": key, "label": label(byKey[key]), "before": activeOf(byKey[key]), "after": activeOf(byKey[key]) - leaving[key] + received[key],
 		})
 	}
 	sort.SliceStable(plan.Targets, func(i, j int) bool { return plan.Targets[i]["label"].(string) < plan.Targets[j]["label"].(string) })
