@@ -39,3 +39,9 @@ export function proxyTitle(proxy: Pick<ProxyEntry, "name" | "masked_url">): stri
   const short = proxyShortName(proxy);
   return short === proxy.masked_url ? short : `${short}（${proxy.masked_url}）`;
 }
+
+/** 代理上的账号数：异常、禁用的账号不占名额，有这些账号时另外注明。 */
+export function proxyAccountsText(proxy: Pick<ProxyEntry, "account_count" | "active_account_count">): string {
+  const idle = proxy.account_count - proxy.active_account_count;
+  return idle > 0 ? `${proxy.active_account_count} 个账号 · ${idle} 个异常/禁用` : `${proxy.account_count} 个账号`;
+}

@@ -53,8 +53,8 @@ import {
   type ProtocolLoginProgress,
   type ProxyEntry,
 } from "@/lib/api";
-import { previewProxyDistribution } from "@/lib/proxy-distribution";
-import { proxyShortName, proxyTitle } from "@/lib/proxy-match";
+import { previewProxyDistribution, shuffled } from "@/lib/proxy-distribution";
+import { proxyAccountsText, proxyShortName, proxyTitle } from "@/lib/proxy-match";
 import { cn } from "@/lib/utils";
 
 type ImportMethod = "menu" | "token" | "session" | "codex-auth" | "account-json" | "oauth" | "protocol";
@@ -233,6 +233,8 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
   const [proxyChoice, setProxyChoice] = useState("none");
   const [newProxy, setNewProxy] = useState("");
   const [distributeUrls, setDistributeUrls] = useState<string[]>([]);
+  // 平手时随机挑：进入平均分配时把代理顺序打乱一次，预览和提交都按这个顺序（后端平手按提交的顺序）
+  const [tieOrder, setTieOrder] = useState<string[]>([]);
   const [protocolInput, setProtocolInput] = useState("");
   const [protocolProgress, setProtocolProgress] = useState<ProtocolLoginProgress | null>(null);
   const [protocolRunning, setProtocolRunning] = useState(false);
@@ -267,13 +269,20 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
     return 0;
   }, [method, tokenInput, protocolInput, pendingAccountJsonImport, sessionInput, codexAuthInput, oauthSession]);
 
+  const orderedDistributeUrls = useMemo(() => {
+    const rank = new Map(tieOrder.map((url, index) => [url, index]));
+    return [...distributeUrls].sort((a, b) => (rank.get(a) ?? tieOrder.length) - (rank.get(b) ?? tieOrder.length));
+  }, [distributeUrls, tieOrder]);
+
   const distributionPreview = useMemo(() => {
-    const selected = distributeUrls.flatMap((url) => {
+    const selected = orderedDistributeUrls.flatMap((url) => {
       const proxy = proxies.find((item) => item.url === url);
-      return proxy ? [{ url: proxy.url, accountCount: proxy.account_count, abnormal: Boolean(proxy.health.abnormal) }] : [];
+      return proxy ? [{ url: proxy.url, accountCount: proxy.active_account_count, abnormal: Boolean(proxy.health.abnormal) }] : [];
     });
-    return previewProxyDistribution(selected, newAccountCount);
-  }, [distributeUrls, proxies, newAccountCount]);
+    const byUrl = new Map(previewProxyDistribution(selected, newAccountCount).map((item) => [item.url, item]));
+    // 按打乱的顺序算，按清单顺序显示
+    return proxies.flatMap((proxy) => byUrl.get(proxy.url) ?? []);
+  }, [orderedDistributeUrls, proxies, newAccountCount]);
 
   const txtInputRef = useRef<HTMLInputElement | null>(null);
   const accountJsonInputRef = useRef<HTMLInputElement | null>(null);
@@ -307,7 +316,7 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
         toast.error("平均分配至少要选一个代理");
         return null;
       }
-      return { proxy: "", distribute_proxies: distributeUrls };
+      return { proxy: "", distribute_proxies: orderedDistributeUrls };
     }
     if (proxyChoice === "new") {
       const url = newProxy.trim();
@@ -325,6 +334,7 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
     if (value === "distribute") {
       // 默认勾选所有正常代理
       setDistributeUrls(proxies.filter((proxy) => !proxy.health.abnormal).map((proxy) => proxy.url));
+      setTieOrder(shuffled(proxies.map((proxy) => proxy.url)));
     }
   };
 
@@ -1052,7 +1062,8 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
           {renderMethodBody()}
 
           {method !== "menu" ? (
-          <div className="space-y-2">
+          // min-w-0：弹窗是 grid，没有它时代理名加完整地址（不换行）会把整个弹窗撑宽
+          <div className="min-w-0 space-y-2">
             <label className="text-[13px] text-ink-2">代理</label>
             <Select value={proxyChoice} onValueChange={handleProxyChoiceChange}>
               <SelectTrigger className="w-full">
@@ -1081,7 +1092,7 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
                     <span className="min-w-0 flex-1 truncate">{proxyLabel(proxy)}</span>
                     <span className={cn("shrink-0 text-xs", proxy.health.abnormal ? "text-bad" : "text-ink-3")}>
                       {proxy.health.abnormal ? "异常 · " : ""}
-                      {proxy.account_count} 个账号
+                      {proxyAccountsText(proxy)}
                     </span>
                   </label>
                 ))}
@@ -1092,7 +1103,7 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
                       <div key={item.url} className="grid grid-cols-[1fr_auto] gap-3 border-t border-line px-3 py-2 text-[13px] first:border-t-0">
                         <span className="truncate text-ink" title={proxy ? proxyTitle(proxy) : undefined}>{proxy ? proxyShortName(proxy) : item.url}</span>
                         <span className="text-ink-3 tabular-nums">
-                          {item.abnormal && distributionPreview.some((entry) => !entry.abnormal) ? "跳过" : `现有 ${item.accountCount} · 本次 +${item.assigned}`}
+                          {item.abnormal && distributionPreview.some((entry) => !entry.abnormal) ? "跳过" : `在用 ${item.accountCount} · 本次 +${item.assigned}`}
                         </span>
                       </div>
                     );
@@ -1100,7 +1111,7 @@ export function AccountImportDialog({ disabled, proxies = [], onImported }: Acco
                 </div>
                 <p className="text-xs leading-5 text-ink-3">
                   {newAccountCount > 0
-                    ? `这 ${newAccountCount} 个新账号分给负载最少的代理，平手按上面的顺序。已在号池里的账号保留原代理。`
+                    ? `这 ${newAccountCount} 个新账号分给在用账号最少的代理（异常、禁用的账号不算），一样少时随机挑。已在号池里的账号保留原代理。`
                     : "填入要导入的账号后，这里会显示每个代理分到几个。"}
                   异常代理不参与，除非选中的代理全部异常。
                 </p>

@@ -11,7 +11,7 @@ import {
   accountStatusError,
   displayAccountSource,
   displayAccountType,
-  formatCreatedAt,
+  formatImportedAt,
   formatQuota,
   formatRestoreAt,
   isEditUploadCooled,
@@ -106,7 +106,8 @@ export function AccountTable({
                     </div>
                     <div className={cn("mt-0.5 truncate text-xs", statusError ? "text-bad" : "text-ink-3")}>
                       {statusError ||
-                        [proxy ? proxyShortName(proxy) : "", displayAccountType(account), `额度 ${formatQuota(account)}`, restore]
+                        [proxy ? proxyShortName(proxy) : "", displayAccountType(account), `额度 ${formatQuota(account)}`, restore,
+                          `导入 ${formatImportedAt(account).short}`]
                           .filter(Boolean)
                           .join(" · ")}
                     </div>
@@ -124,7 +125,7 @@ export function AccountTable({
             })}
           </div>
           <div className="hidden md:block">
-            <table className="w-full min-w-[760px] text-left text-[13px]">
+            <table className="w-full min-w-[860px] text-left text-[13px]">
               {/* 表头吸顶：用 inset 阴影画底线，滚动时线跟着表头走 */}
               <thead className="text-xs text-ink-3 [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:bg-surface [&_th]:shadow-[inset_0_-1px_0_var(--line)]">
                 <tr>
@@ -137,6 +138,7 @@ export function AccountTable({
                   <th className="px-2.5 py-2.5 text-right font-normal">额度</th>
                   <th className="px-2.5 py-2.5 font-normal">恢复时间</th>
                   <th className="px-2.5 py-2.5 text-right font-normal">成功 / 失败</th>
+                  <th className="px-2.5 py-2.5 font-normal">导入时间</th>
                   <th className="w-20 px-2.5 py-2.5" />
                 </tr>
               </thead>
@@ -150,6 +152,7 @@ export function AccountTable({
                   const proxy = proxyForAccount(proxyByKey, account);
                   const inflight = account.image_inflight ?? 0;
                   const busy = actions.isRowBusy(account.access_token);
+                  const imported = formatImportedAt(account);
                   return (
                     <tr key={account.access_token} className="border-b border-line transition-colors last:border-b-0 hover:bg-surface-hover">
                       <td className="py-3 pr-1 pl-3.5">
@@ -167,7 +170,7 @@ export function AccountTable({
                           <div className="truncate text-xs text-warn">图生图冷却 · {cooldown.relative.replace("剩余 ", "还剩 ")}</div>
                         ) : (
                           <div className="truncate text-xs text-ink-3">
-                            {displayAccountType(account)} · {displayAccountSource(account)} · {formatCreatedAt(account.created_at)}
+                            {displayAccountType(account)} · {displayAccountSource(account)}
                           </div>
                         )}
                       </td>
@@ -206,6 +209,9 @@ export function AccountTable({
                           </span>
                         ) : null}
                         {account.success} / {account.fail}
+                      </td>
+                      <td className="px-2.5 py-3 whitespace-nowrap text-ink-2 tabular-nums" title={imported.full || undefined}>
+                        {imported.short}
                       </td>
                       <td className="px-2.5 py-3">
                         <div className="flex items-center justify-end gap-0.5">

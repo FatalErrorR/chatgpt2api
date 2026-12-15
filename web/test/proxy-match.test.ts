@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { ProxyEntry } from "../src/lib/api.ts";
-import { accountMatchesProxyFilter, proxyForAccount } from "../src/lib/proxy-match.ts";
+import { accountMatchesProxyFilter, proxyAccountsText, proxyForAccount } from "../src/lib/proxy-match.ts";
 
 // 与后端一致：socks5:// 与 socks5h:// 两种写法，后端给出同一个 proxy_key
 const KEY = "socks5h://3.3.3.3:1080";
@@ -69,4 +69,10 @@ test("代理短名：没名字时用主机:端口，不用以账号名开头的�
   assert.equal(proxyShortName({ name: "", masked_url: "socks5://9.9.9.9:1080" }), "9.9.9.9:1080");
   assert.equal(proxyShortName({ name: "", masked_url: "http://1.2.3.4:80/" }), "1.2.3.4:80");
   assert.equal(proxyTitle({ name: "", masked_url: masked }), `194.39.33.194:5903（${masked}）`);
+});
+
+test("代理账号数：有异常、禁用账号时另外注明", () => {
+  assert.equal(proxyAccountsText({ account_count: 3, active_account_count: 3 }), "3 个账号");
+  assert.equal(proxyAccountsText({ account_count: 4, active_account_count: 1 }), "1 个账号 · 3 个异常/禁用");
+  assert.equal(proxyAccountsText({ account_count: 0, active_account_count: 0 }), "0 个账号");
 });

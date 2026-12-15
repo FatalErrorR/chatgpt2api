@@ -101,7 +101,7 @@ function ProxiesContent() {
       enabled: enabled.length,
       disabled: proxies.length - enabled.length,
       abnormal: enabled.filter((proxy) => proxy.health.abnormal).length,
-      used: enabled.reduce((sum, proxy) => sum + proxy.account_count, 0),
+      used: enabled.reduce((sum, proxy) => sum + proxy.active_account_count, 0),
       stranded: proxies.filter((proxy) => proxy.disabled).reduce((sum, proxy) => sum + proxy.account_count, 0),
     };
   }, [proxies]);
@@ -219,7 +219,7 @@ function ProxiesContent() {
               {stats.used} <span className="font-sans text-sm text-ink-3">/ {capacity}</span>
             </>
           }
-          note={`每个代理最多 ${maxPerProxy} 个，在设置里改`}
+          note={`每个代理最多 ${maxPerProxy} 个，异常、禁用的不算`}
         />
         <Stat
           label="停用代理上的账号"
@@ -323,7 +323,8 @@ function ProxiesContent() {
                   const health = healthOf(proxy);
                   const test = results[proxy.key] ? testText(results[proxy.key]) : null;
                   const isTesting = testing.includes(proxy.key);
-                  const full = !proxy.disabled && proxy.account_count >= maxPerProxy;
+                  const full = !proxy.disabled && proxy.active_account_count >= maxPerProxy;
+                  const idle = proxy.account_count - proxy.active_account_count;
                   return (
                     <tr key={proxy.key} className={cn("border-b border-line last:border-b-0 hover:bg-surface-hover", proxy.disabled && "text-ink-3")}>
                       <td className="py-2 pr-1 pl-3.5">
@@ -352,8 +353,12 @@ function ProxiesContent() {
                         {proxy.masked_url}
                       </td>
                       <td className={cn("px-2.5 py-2 text-right font-mono text-xs whitespace-nowrap tabular-nums", full ? "text-warn" : "text-ink-2")}>
-                        {proxy.account_count}
-                        {proxy.disabled ? "" : ` / ${maxPerProxy}`}
+                        {proxy.disabled ? proxy.account_count : `${proxy.active_account_count} / ${maxPerProxy}`}
+                        {!proxy.disabled && idle > 0 ? (
+                          <span className="ml-1 text-ink-3" title={`另有 ${idle} 个异常或禁用的账号，不占名额`}>
+                            +{idle}
+                          </span>
+                        ) : null}
                       </td>
                       <td className="max-w-[240px] px-2.5 py-2">
                         <StatusDot tone={health.tone} className="min-w-0 overflow-hidden" title={proxy.health.last_error || undefined}>

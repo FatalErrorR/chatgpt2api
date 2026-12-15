@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { SystemLog } from "../src/lib/api.ts";
-import { detailEntries, formatDuration, getUrls, shortError } from "../src/lib/log-detail.ts";
+import { detailEntries, formatDuration, getUrls, isErrorLog, shortError } from "../src/lib/log-detail.ts";
 
 const call: SystemLog = {
   id: "1",
@@ -50,4 +50,15 @@ test("用时和图片地址", () => {
   assert.equal(formatDuration({ ...call, detail: {} }), "—");
   assert.deepEqual(getUrls(call), ["/a.png"]);
   assert.deepEqual(getUrls(null), []);
+});
+
+test("错误日志：调用失败、账号异常 / 失败、带错误信息的都算，和后端一致", () => {
+  const log = (detail: Record<string, unknown>): SystemLog => ({ id: "x", time: "2026-12-01 00:00:00", type: "call", detail });
+  assert.equal(isErrorLog(log({ status: "failed" })), true);
+  assert.equal(isErrorLog(log({ status: "异常" })), true);
+  assert.equal(isErrorLog(log({ status: "失败" })), true);
+  assert.equal(isErrorLog(log({ error: "oauth_refresh_http_401" })), true);
+  assert.equal(isErrorLog(log({ status: "success" })), false);
+  assert.equal(isErrorLog(log({ status: "正常", error: "" })), false);
+  assert.equal(isErrorLog({ id: "y", time: "", type: "account" }), false);
 });

@@ -7,6 +7,7 @@ import {
   accountStatusError,
   availableQuota,
   facetCounts,
+  formatImportedAt,
   formatRestoreAt,
   matchesStatusFilter,
   paginationItems,
@@ -88,4 +89,19 @@ test("需要处理：账号和代理的问题直接筛选表格，加载失败�
       ["磁盘空间不足", "/image-manager"],
     ],
   );
+});
+
+test("导入时间、恢复时间都按 UTC+8 显示，没有导入记录时用首次加入时间", () => {
+  // 后端存 UTC：01:00:05 UTC = 09:00:05 UTC+8；16:30 UTC 已是 UTC+8 的第二天
+  const imported = formatImportedAt({ imported_at: "2026-11-22 01:00:05", created_at: "2026-11-22 01:00:05" });
+  assert.equal(imported.short, "11-22 09:00");
+  assert.equal(imported.full, "导入于 2026-11-22 09:00:05");
+
+  const reimported = formatImportedAt({ imported_at: "2026-11-23 16:30:00", created_at: "2026-10-31 04:52:03" });
+  assert.equal(reimported.short, "11-24 00:30");
+  assert.equal(reimported.full, "导入于 2026-11-24 00:30:00\n首次加入 2026-10-31 12:52");
+
+  assert.equal(formatImportedAt({ created_at: "2026-10-31 04:52:03" }).short, "10-31 12:52");
+  assert.equal(formatImportedAt({}).short, "—");
+  assert.equal(formatRestoreAt("2026-11-23T04:06:19+00:00", NOW).absolute, "11-23 12:06");
 });

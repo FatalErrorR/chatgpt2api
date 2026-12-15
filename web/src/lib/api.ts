@@ -40,7 +40,10 @@ export type Account = {
   last_refresh_error?: string | null;
   last_token_refresh_error?: string | null;
   proxy?: string | null;
+  /** 首次加入号池的时间（UTC，YYYY-MM-DD HH:mm:ss） */
   created_at?: string | null;
+  /** 最近一次导入的时间（UTC，YYYY-MM-DD HH:mm:ss）；每次导入都会写，重新导入同一账号也更新 */
+  imported_at?: string | null;
   /** 后端按代理清单同一规则算出的识别值，用来匹配代理名称、健康和筛选；proxy 本身不变 */
   proxy_key?: string;
 };
@@ -393,7 +396,10 @@ export type ProxyEntry = {
   key: string;
   name: string;
   masked_url: string;
+  /** 代理上的全部账号（删除代理、迁走停用代理上的账号按这个数） */
   account_count: number;
+  /** 占名额的账号：不含异常、禁用的。平均分配和「单代理最多账号数」只算这些 */
+  active_account_count: number;
   health: ProxyHealth;
   /** 已停用：不再参与任何分配；停用前账号已迁走 */
   disabled: boolean;
@@ -898,12 +904,15 @@ export async function deleteToTarget(targetFreeMb: number, dryRun = false) {
   );
 }
 
-export async function fetchSystemLogs(filters: { type?: string; start_date?: string; end_date?: string }) {
+/** errors 只看错误；q 是关键词（不分大小写，搜摘要和详情里的值）。最多返回最新的 limit 条。 */
+export async function fetchSystemLogs(filters: { type?: string; start_date?: string; end_date?: string; errors?: boolean; q?: string }) {
   const params = new URLSearchParams();
   if (filters.type) params.set("type", filters.type);
   if (filters.start_date) params.set("start_date", filters.start_date);
   if (filters.end_date) params.set("end_date", filters.end_date);
-  return httpRequest<{ items: SystemLog[] }>(`/api/logs${params.toString() ? `?${params.toString()}` : ""}`);
+  if (filters.errors) params.set("errors", "true");
+  if (filters.q) params.set("q", filters.q);
+  return httpRequest<{ items: SystemLog[]; limit: number }>(`/api/logs${params.toString() ? `?${params.toString()}` : ""}`);
 }
 
 export async function deleteSystemLogs(ids: string[]) {

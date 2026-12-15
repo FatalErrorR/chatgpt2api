@@ -1,4 +1,5 @@
 import type { SystemLog } from "./api";
+import { formatUtc8 } from "./utc8.ts";
 
 // 展开详情里优先显示、并按这个顺序排的字段；其余字段排在后面
 const DETAIL_LABELS: Record<string, string> = {
@@ -42,8 +43,12 @@ export function shortError(error: string) {
   return error.split(/,\s*body=/)[0].trim() || "失败";
 }
 
-export function isFailed(item: SystemLog) {
-  return item.detail?.status === "failed";
+// 和后端 is_error_log 一致：调用失败，账号被标记异常、操作失败，或者带错误信息
+const ERROR_STATUSES = new Set(["failed", "异常", "失败"]);
+
+export function isErrorLog(item: SystemLog) {
+  const status = item.detail?.status;
+  return Boolean(item.detail?.error) || (typeof status === "string" && ERROR_STATUSES.has(status));
 }
 
 const STATUS_TEXT: Record<string, string> = { success: "成功", failed: "失败" };
@@ -51,6 +56,7 @@ const STATUS_TEXT: Record<string, string> = { success: "成功", failed: "失败
 export function formatDetailValue(key: string, value: unknown) {
   if (key === "duration_ms" && typeof value === "number") return `${(value / 1000).toFixed(2)} s`;
   if (key === "status" && typeof value === "string") return STATUS_TEXT[value] ?? value;
+  if ((key === "started_at" || key === "ended_at") && typeof value === "string") return formatUtc8(value) || value;
   return String(value);
 }
 
