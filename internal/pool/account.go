@@ -241,8 +241,16 @@ func NormalizeAccount(item Account, created string) Account {
 		}
 		n["created_at"] = created
 	}
+	// the last import's time (written by every import, a re-import too); accounts from before it
+	// was recorded fall back to when they were first added (main afdbd0c)
+	if !pyval.Truthy(n["imported_at"]) {
+		n["imported_at"] = n["created_at"]
+	}
 	return n
 }
+
+// NowUTC is AccountService._now: UTC, "YYYY-MM-DD HH:MM:SS".
+func NowUTC() string { return nowUTC() }
 
 // isImageAccountAvailable: not 禁用/限流/异常 and quota > 0.
 func isImageAccountAvailable(account Account) bool {

@@ -246,3 +246,24 @@ func TestReloginPassesTheStoredSecretAndProxyAndDisablesDeactivated(t *testing.T
 		t.Fatalf("deactivated %v", account)
 	}
 }
+
+// Ported from test_protocol_login_records_the_import_time_for_new_and_existing_emails (main afdbd0c):
+// an email already in the pool gets its token swapped in place, which is an import too.
+func TestProtocolLoginRecordsTheImportTimeForExistingEmails(t *testing.T) {
+	p := newPool(t)
+	s := &Service{Pool: p}
+	entry := &Entry{Email: "a@example.com", Password: "pw"}
+	first := s.save(entry, ok("first", nil))
+	if first != "first" || p.GetAccount("first")["imported_at"] == nil {
+		t.Fatalf("%s %v", first, p.GetAccount("first"))
+	}
+	p.UpdateAccount("first", pool.Account{"imported_at": "2026-01-01 00:00:00", "created_at": "2026-01-01 00:00:00"}, true)
+	second := s.save(entry, ok("second", nil))
+	account := p.GetAccount("second")
+	if second != "second" || account["imported_at"] == "2026-01-01 00:00:00" || account["created_at"] != "2026-01-01 00:00:00" {
+		t.Fatalf("%s imported %v created %v", second, account["imported_at"], account["created_at"])
+	}
+	if n := len(p.ListAccounts()); n != 1 {
+		t.Fatalf("%d accounts", n)
+	}
+}

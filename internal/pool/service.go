@@ -920,6 +920,7 @@ func (s *Service) addPayloads(payloads []Account) AddResult {
 		}
 	}()
 	added, skipped := 0, 0
+	importedAt := s.now().UTC().Format("2006-01-02 15:04:05")
 	for _, token := range order {
 		payload := deduped[token]
 		current := s.items[token]
@@ -927,7 +928,7 @@ func (s *Service) addPayloads(payloads []Account) AddResult {
 			added++
 			s.cumulative++
 			s.store.SaveInt(cumulativeKey, s.cumulative)
-			current = Account{"created_at": nowUTC()}
+			current = Account{"created_at": importedAt}
 		} else {
 			skipped++
 		}
@@ -941,7 +942,8 @@ func (s *Service) addPayloads(payloads []Account) AddResult {
 		} else if pyval.Truthy(current["type"]) {
 			accountType = fmt.Sprint(current["type"])
 		}
-		if account := NormalizeAccount(merge(current, incoming, Account{"access_token": token, "type": accountType}), ""); account != nil {
+		// the import time is always this import's, never one carried in an imported file
+		if account := NormalizeAccount(merge(current, incoming, Account{"access_token": token, "type": accountType, "imported_at": importedAt}), ""); account != nil {
 			s.setLocked(token, account)
 		}
 	}

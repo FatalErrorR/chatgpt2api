@@ -379,8 +379,13 @@ func (s *Service) save(entry *Entry, result map[string]any) string {
 	}
 	token := tokens["access_token"]
 	if existing != nil {
+		// an email already in the pool gets its token swapped in place: that is an import too
 		token = s.Pool.ApplyRefreshedTokens(str(existing["access_token"]), tokens, "protocol_login")
-		s.Pool.UpdateAccount(token, extra, true)
+		updates := pool.Account{"imported_at": pool.NowUTC()}
+		for key, value := range extra {
+			updates[key] = value
+		}
+		s.Pool.UpdateAccount(token, updates, true)
 	} else {
 		item := pool.Account{}
 		for key, value := range tokens {
