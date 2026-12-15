@@ -49,6 +49,9 @@
   {"name": "057-no-key-v1", "method": "POST", "path": "/v1/images/generations", "auth": "none", "body": {"model": "gpt-image-2", "prompt": "x"}, "values": true},
 
   {"name": "060-logs", "method": "GET", "path": "/api/logs"},
+  {"name": "060b-logs-errors-only", "method": "GET", "path": "/api/logs?errors=true"},
+  {"name": "060c-logs-keyword", "method": "GET", "path": "/api/logs?q=gpt-image&type=call"},
+  {"name": "060d-logs-bad-errors-flag", "method": "GET", "path": "/api/logs?errors=maybe", "values": true},
   {"name": "061-logs-image-counts", "method": "GET", "path": "/api/logs/image-counts", "ignore": []},
   {"name": "062-image-tasks", "method": "GET", "path": "/api/image-tasks"},
 
