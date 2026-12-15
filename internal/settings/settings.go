@@ -139,7 +139,7 @@ func (s *Store) AuthKey() string {
 
 func (s *Store) RefreshAccountIntervalMinute() int {
 	v, ok := s.get("refresh_account_interval_minute")
-	return intSetting(v, 5, ok)
+	return intSetting(v, 60, ok) // 60 since main 433fa33 (was 5)
 }
 
 func (s *Store) ImageRetentionDays() int {

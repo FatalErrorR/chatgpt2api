@@ -393,6 +393,30 @@ func (s *Service) tokensWithStatus(status string) []string {
 }
 
 func (s *Service) ListLimitedTokens() []string { return s.tokensWithStatus(StatusLimited) }
+
+// restoreDue is _restore_due: has a limited account reached its quota reset time? A missing or
+// unreadable time counts as reached, so the account is not left unchecked forever.
+func restoreDue(restoreAt any, now time.Time) bool {
+	at, ok := parseTime(restoreAt)
+	return !ok || !at.After(now)
+}
+
+// ListDueLimitedTokens is list_due_limited_tokens: limited accounts at or past their reset time (or
+// without one) — the only limited accounts worth asking upstream about.
+func (s *Service) ListDueLimitedTokens(now time.Time) []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := []string{}
+	for _, token := range s.order {
+		account := s.items[token]
+		if account["status"] == StatusLimited && restoreDue(account["restore_at"], now) {
+			if access := str(account["access_token"]); access != "" {
+				out = append(out, access)
+			}
+		}
+	}
+	return out
+}
 func (s *Service) ListNormalTokens() []string  { return s.tokensWithStatus(StatusNormal) }
 
 // ---- image account selection ----

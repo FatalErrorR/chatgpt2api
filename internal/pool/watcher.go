@@ -26,10 +26,25 @@ func (s *Service) KeepaliveRefreshTokens(ctx context.Context, tokens []string) m
 	return map[string]any{"refreshed": refreshed, "errors": errors, "items": s.ListAccounts(), "relogined": 0}
 }
 
-// WatchOnce is one round of start_limited_account_watcher: refresh limited, normal and expiring
-// accounts, then keep the remaining refresh tokens alive.
-func (s *Service) WatchOnce(ctx context.Context) {
-	limited, normal, expiring := s.ListLimitedTokens(), s.ListNormalTokens(), s.ListExpiringAccessTokens()
+// WatchTick is the account watcher's interval (ACCOUNT_WATCH_TICK_SECONDS): each tick only checks
+// what is due — limited accounts past their reset time, expiring access tokens, refresh-token
+// keepalives.
+const WatchTick = 5 * time.Minute
+
+// WatchOnce is account_watch_tick (main 433fa33). Normal accounts are checked live when picked for
+// an image, so they get one full refresh per refresh_account_interval_minute (60 by default, read
+// on every tick, no restart). Before, every normal and limited account was refreshed every 5
+// minutes, 3 upstream requests each (~860 a day per account). Returns when the last full refresh
+// ran (lastFull unchanged when it did not run now).
+func (s *Service) WatchOnce(ctx context.Context, now time.Time, lastFull time.Time) time.Time {
+	fullInterval := time.Duration(max(1, s.settings.RefreshAccountIntervalMinute())) * time.Minute
+	fullDue := lastFull.IsZero() || now.Sub(lastFull) >= fullInterval
+	limited := s.ListDueLimitedTokens(s.now())
+	var normal []string
+	if fullDue {
+		normal = s.ListNormalTokens()
+	}
+	expiring := s.ListExpiringAccessTokens()
 	tokens := uniqueNonEmpty(append(append(append([]string{}, limited...), normal...), expiring...))
 	expiringSet := map[string]bool{}
 	for _, token := range expiring {
@@ -42,7 +57,8 @@ func (s *Service) WatchOnce(ctx context.Context) {
 		}
 	}
 	if len(tokens) > 0 {
-		log.Printf("[account-watcher] checking %d limited accounts, %d normal accounts, %d expiring access tokens", len(limited), len(normal), len(expiring))
+		log.Printf("[account-watcher] checking %d limited accounts due for reset, %d normal accounts, %d expiring access tokens",
+			len(limited), len(normal), len(expiring))
 		s.RefreshAccounts(ctx, tokens, "", false)
 	}
 	if len(keepalive) > 0 {
@@ -51,23 +67,29 @@ func (s *Service) WatchOnce(ctx context.Context) {
 			log.Printf("[account-watcher] keepalive errors: %v", result["errors"])
 		}
 	}
+	if fullDue {
+		return now
+	}
+	return lastFull
 }
 
-// Watch runs WatchOnce right away and then every refresh_account_interval_minute.
+// Watch runs WatchOnce right away and then every WatchTick.
 func (s *Service) Watch(ctx context.Context) {
+	var lastFull time.Time
 	for {
+		started := time.Now()
 		func() {
 			defer func() {
 				if r := recover(); r != nil {
 					log.Printf("[account-watcher] fail %v", r)
 				}
 			}()
-			s.WatchOnce(ctx)
+			lastFull = s.WatchOnce(ctx, started, lastFull)
 		}()
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(time.Duration(s.settings.RefreshAccountIntervalMinute()) * time.Minute):
+		case <-time.After(WatchTick):
 		}
 	}
 }

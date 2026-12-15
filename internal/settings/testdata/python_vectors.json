@@ -97,7 +97,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -210,7 +210,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -549,7 +549,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1001,7 +1001,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1453,7 +1453,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1566,7 +1566,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1679,7 +1679,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1792,7 +1792,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -1905,7 +1905,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2131,7 +2131,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2244,7 +2244,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2357,7 +2357,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2470,7 +2470,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2583,7 +2583,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2696,7 +2696,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2809,7 +2809,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -2922,7 +2922,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3035,7 +3035,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3148,7 +3148,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3261,7 +3261,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3374,7 +3374,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3487,7 +3487,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3600,7 +3600,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3713,7 +3713,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3826,7 +3826,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -3939,7 +3939,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4052,7 +4052,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4165,7 +4165,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4278,7 +4278,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4391,7 +4391,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4504,7 +4504,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4617,7 +4617,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4730,7 +4730,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4843,7 +4843,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -4956,7 +4956,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5069,7 +5069,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5182,7 +5182,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5295,7 +5295,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5408,7 +5408,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5521,7 +5521,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5634,7 +5634,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5747,7 +5747,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5860,7 +5860,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -5973,7 +5973,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6086,7 +6086,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6199,7 +6199,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6312,7 +6312,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6425,7 +6425,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6538,7 +6538,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6651,7 +6651,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6764,7 +6764,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6877,7 +6877,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -6990,7 +6990,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7103,7 +7103,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7216,7 +7216,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7329,7 +7329,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7442,7 +7442,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7555,7 +7555,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7668,7 +7668,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7781,7 +7781,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -7894,7 +7894,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8007,7 +8007,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8120,7 +8120,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8233,7 +8233,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8346,7 +8346,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8459,7 +8459,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8572,7 +8572,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8685,7 +8685,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8798,7 +8798,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -8911,7 +8911,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9024,7 +9024,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9137,7 +9137,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9250,7 +9250,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9363,7 +9363,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9476,7 +9476,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9589,7 +9589,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9702,7 +9702,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9815,7 +9815,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -9928,7 +9928,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10041,7 +10041,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10154,7 +10154,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10267,7 +10267,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10380,7 +10380,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10493,7 +10493,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10606,7 +10606,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10719,7 +10719,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10832,7 +10832,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -10945,7 +10945,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11058,7 +11058,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11171,7 +11171,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11284,7 +11284,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11397,7 +11397,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11510,7 +11510,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11623,7 +11623,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11736,7 +11736,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11849,7 +11849,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -11962,7 +11962,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12075,7 +12075,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12188,7 +12188,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12301,7 +12301,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12414,7 +12414,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12527,7 +12527,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12640,7 +12640,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12753,7 +12753,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12866,7 +12866,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -12979,7 +12979,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13092,7 +13092,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13205,7 +13205,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13318,7 +13318,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13431,7 +13431,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13544,7 +13544,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13657,7 +13657,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13770,7 +13770,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13883,7 +13883,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -13996,7 +13996,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14109,7 +14109,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14222,7 +14222,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14335,7 +14335,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14448,7 +14448,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14561,7 +14561,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14674,7 +14674,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14787,7 +14787,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -14900,7 +14900,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15013,7 +15013,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15126,7 +15126,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15239,7 +15239,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15352,7 +15352,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15465,7 +15465,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15578,7 +15578,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15691,7 +15691,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15804,7 +15804,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -15917,7 +15917,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16030,7 +16030,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16143,7 +16143,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16256,7 +16256,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16369,7 +16369,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16482,7 +16482,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16595,7 +16595,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16708,7 +16708,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16821,7 +16821,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -16934,7 +16934,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17047,7 +17047,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17160,7 +17160,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17273,7 +17273,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17386,7 +17386,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17499,7 +17499,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17612,7 +17612,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17725,7 +17725,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17838,7 +17838,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -17951,7 +17951,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18064,7 +18064,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18177,7 +18177,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18290,7 +18290,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18403,7 +18403,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18516,7 +18516,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18629,7 +18629,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18742,7 +18742,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18855,7 +18855,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -18968,7 +18968,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19081,7 +19081,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19194,7 +19194,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19307,7 +19307,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19420,7 +19420,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19533,7 +19533,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19646,7 +19646,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19759,7 +19759,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19872,7 +19872,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -19985,7 +19985,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20098,7 +20098,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20211,7 +20211,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20324,7 +20324,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20437,7 +20437,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20550,7 +20550,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20663,7 +20663,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20776,7 +20776,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -20889,7 +20889,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21002,7 +21002,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21115,7 +21115,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21228,7 +21228,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21341,7 +21341,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21454,7 +21454,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21567,7 +21567,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21680,7 +21680,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21793,7 +21793,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -21906,7 +21906,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22019,7 +22019,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22132,7 +22132,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22245,7 +22245,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22358,7 +22358,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22471,7 +22471,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22584,7 +22584,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22697,7 +22697,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22810,7 +22810,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -22923,7 +22923,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23036,7 +23036,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23149,7 +23149,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23262,7 +23262,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23375,7 +23375,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23488,7 +23488,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23601,7 +23601,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23714,7 +23714,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23827,7 +23827,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -23940,7 +23940,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24053,7 +24053,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24166,7 +24166,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24279,7 +24279,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24392,7 +24392,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24505,7 +24505,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24618,7 +24618,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24731,7 +24731,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24844,7 +24844,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -24957,7 +24957,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25070,7 +25070,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25183,7 +25183,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25296,7 +25296,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25409,7 +25409,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25522,7 +25522,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25635,7 +25635,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25748,7 +25748,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25861,7 +25861,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -25975,7 +25975,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26089,7 +26089,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26203,7 +26203,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26317,7 +26317,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26431,7 +26431,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26545,7 +26545,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26659,7 +26659,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26773,7 +26773,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -26887,7 +26887,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27001,7 +27001,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27115,7 +27115,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27229,7 +27229,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27343,7 +27343,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27457,7 +27457,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27571,7 +27571,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27685,7 +27685,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27799,7 +27799,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -27913,7 +27913,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28027,7 +28027,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28140,7 +28140,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28253,7 +28253,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28366,7 +28366,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28479,7 +28479,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28592,7 +28592,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28705,7 +28705,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28818,7 +28818,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -28931,7 +28931,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29044,7 +29044,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29157,7 +29157,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29270,7 +29270,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29383,7 +29383,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29496,7 +29496,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29609,7 +29609,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29722,7 +29722,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29835,7 +29835,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -29948,7 +29948,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30061,7 +30061,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30174,7 +30174,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30287,7 +30287,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30400,7 +30400,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30513,7 +30513,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30626,7 +30626,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30739,7 +30739,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30852,7 +30852,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -30965,7 +30965,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31078,7 +31078,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31191,7 +31191,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31304,7 +31304,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31417,7 +31417,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31530,7 +31530,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31643,7 +31643,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31756,7 +31756,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31869,7 +31869,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -31982,7 +31982,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32095,7 +32095,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32208,7 +32208,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32321,7 +32321,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32434,7 +32434,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32547,7 +32547,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32660,7 +32660,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32773,7 +32773,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32886,7 +32886,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -32999,7 +32999,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33112,7 +33112,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33225,7 +33225,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33338,7 +33338,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33451,7 +33451,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33564,7 +33564,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33677,7 +33677,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33790,7 +33790,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -33903,7 +33903,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34016,7 +34016,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34129,7 +34129,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34242,7 +34242,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34355,7 +34355,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34468,7 +34468,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34581,7 +34581,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34694,7 +34694,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34807,7 +34807,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -34920,7 +34920,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35033,7 +35033,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35146,7 +35146,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35259,7 +35259,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35372,7 +35372,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35485,7 +35485,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35598,7 +35598,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35711,7 +35711,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35824,7 +35824,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -35937,7 +35937,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36050,7 +36050,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36163,7 +36163,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36276,7 +36276,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36389,7 +36389,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36502,7 +36502,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36615,7 +36615,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36728,7 +36728,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36841,7 +36841,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -36954,7 +36954,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37067,7 +37067,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37180,7 +37180,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37293,7 +37293,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37406,7 +37406,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37519,7 +37519,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37632,7 +37632,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37745,7 +37745,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37858,7 +37858,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -37971,7 +37971,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38084,7 +38084,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38197,7 +38197,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38310,7 +38310,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38423,7 +38423,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38536,7 +38536,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38649,7 +38649,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38762,7 +38762,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38875,7 +38875,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -38988,7 +38988,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39101,7 +39101,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39214,7 +39214,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39327,7 +39327,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39440,7 +39440,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39553,7 +39553,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39666,7 +39666,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39779,7 +39779,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -39892,7 +39892,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40005,7 +40005,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40118,7 +40118,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40231,7 +40231,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40344,7 +40344,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40457,7 +40457,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40570,7 +40570,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40683,7 +40683,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40796,7 +40796,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -40909,7 +40909,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41022,7 +41022,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41135,7 +41135,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41248,7 +41248,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41361,7 +41361,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41474,7 +41474,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41587,7 +41587,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41700,7 +41700,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41813,7 +41813,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -41926,7 +41926,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42039,7 +42039,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42152,7 +42152,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42265,7 +42265,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42378,7 +42378,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42491,7 +42491,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42604,7 +42604,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42717,7 +42717,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42830,7 +42830,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -42943,7 +42943,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43056,7 +43056,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43169,7 +43169,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43282,7 +43282,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43395,7 +43395,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43508,7 +43508,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43621,7 +43621,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43734,7 +43734,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43847,7 +43847,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -43960,7 +43960,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44073,7 +44073,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44186,7 +44186,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44299,7 +44299,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44412,7 +44412,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44525,7 +44525,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44638,7 +44638,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44751,7 +44751,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44864,7 +44864,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -44977,7 +44977,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45090,7 +45090,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45203,7 +45203,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45316,7 +45316,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45429,7 +45429,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45542,7 +45542,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45655,7 +45655,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45768,7 +45768,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45881,7 +45881,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -45994,7 +45994,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46107,7 +46107,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46220,7 +46220,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46333,7 +46333,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46446,7 +46446,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46559,7 +46559,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46672,7 +46672,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46785,7 +46785,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -46898,7 +46898,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47011,7 +47011,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47124,7 +47124,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47237,7 +47237,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47350,7 +47350,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47463,7 +47463,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47576,7 +47576,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47689,7 +47689,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47802,7 +47802,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -47915,7 +47915,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48028,7 +48028,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48141,7 +48141,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48254,7 +48254,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48367,7 +48367,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48480,7 +48480,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48593,7 +48593,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48706,7 +48706,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48819,7 +48819,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -48932,7 +48932,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49045,7 +49045,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49158,7 +49158,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49271,7 +49271,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49384,7 +49384,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49497,7 +49497,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49610,7 +49610,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49723,7 +49723,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49836,7 +49836,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -49949,7 +49949,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50062,7 +50062,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50175,7 +50175,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50288,7 +50288,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50401,7 +50401,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50514,7 +50514,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50627,7 +50627,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50740,7 +50740,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50853,7 +50853,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -50966,7 +50966,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51079,7 +51079,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51192,7 +51192,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51305,7 +51305,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51418,7 +51418,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51531,7 +51531,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51644,7 +51644,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51757,7 +51757,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51870,7 +51870,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -51983,7 +51983,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52096,7 +52096,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52209,7 +52209,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52322,7 +52322,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52435,7 +52435,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52548,7 +52548,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52661,7 +52661,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52774,7 +52774,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -52887,7 +52887,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53000,7 +53000,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53113,7 +53113,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53226,7 +53226,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53339,7 +53339,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53452,7 +53452,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53565,7 +53565,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53678,7 +53678,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53791,7 +53791,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -53905,7 +53905,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54019,7 +54019,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54133,7 +54133,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54247,7 +54247,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54361,7 +54361,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54475,7 +54475,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54589,7 +54589,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54703,7 +54703,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54817,7 +54817,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -54931,7 +54931,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55045,7 +55045,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55159,7 +55159,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55273,7 +55273,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55387,7 +55387,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55501,7 +55501,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55615,7 +55615,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55729,7 +55729,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55843,7 +55843,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -55957,7 +55957,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56071,7 +56071,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56185,7 +56185,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56299,7 +56299,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56413,7 +56413,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56527,7 +56527,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56641,7 +56641,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56755,7 +56755,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56869,7 +56869,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -56983,7 +56983,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57097,7 +57097,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57211,7 +57211,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57325,7 +57325,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57439,7 +57439,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57553,7 +57553,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57667,7 +57667,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57781,7 +57781,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -57895,7 +57895,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58009,7 +58009,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58123,7 +58123,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58236,7 +58236,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58349,7 +58349,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58462,7 +58462,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58575,7 +58575,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58688,7 +58688,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58801,7 +58801,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -58914,7 +58914,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59027,7 +59027,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59140,7 +59140,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59253,7 +59253,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59366,7 +59366,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59479,7 +59479,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59592,7 +59592,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59705,7 +59705,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59818,7 +59818,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -59931,7 +59931,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60044,7 +60044,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60157,7 +60157,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60270,7 +60270,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60383,7 +60383,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60496,7 +60496,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60609,7 +60609,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60722,7 +60722,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60835,7 +60835,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -60948,7 +60948,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61061,7 +61061,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61174,7 +61174,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61287,7 +61287,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61400,7 +61400,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61513,7 +61513,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61626,7 +61626,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61739,7 +61739,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61852,7 +61852,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -61965,7 +61965,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62078,7 +62078,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62191,7 +62191,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62304,7 +62304,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62417,7 +62417,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62530,7 +62530,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62643,7 +62643,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62756,7 +62756,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62869,7 +62869,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -62982,7 +62982,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63095,7 +63095,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63208,7 +63208,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63321,7 +63321,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63434,7 +63434,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63547,7 +63547,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63660,7 +63660,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63773,7 +63773,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63886,7 +63886,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -63999,7 +63999,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64112,7 +64112,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64225,7 +64225,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64338,7 +64338,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64451,7 +64451,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64564,7 +64564,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64677,7 +64677,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64790,7 +64790,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -64903,7 +64903,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65016,7 +65016,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65129,7 +65129,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65242,7 +65242,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65355,7 +65355,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65468,7 +65468,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65581,7 +65581,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65694,7 +65694,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65807,7 +65807,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -65920,7 +65920,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66033,7 +66033,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66146,7 +66146,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66259,7 +66259,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66372,7 +66372,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66485,7 +66485,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66598,7 +66598,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66711,7 +66711,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -66824,7 +66824,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "abc",
    "third_party_apps": {
@@ -66937,7 +66937,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "12",
    "third_party_apps": {
@@ -67050,7 +67050,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "7",
    "third_party_apps": {
@@ -67163,7 +67163,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "1.5",
    "third_party_apps": {
@@ -67276,7 +67276,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "7.9",
    "third_party_apps": {
@@ -67389,7 +67389,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "True",
    "third_party_apps": {
@@ -67502,7 +67502,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -67615,7 +67615,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -67728,7 +67728,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "-5",
    "third_party_apps": {
@@ -67841,7 +67841,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -67954,7 +67954,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "99999",
    "third_party_apps": {
@@ -68067,7 +68067,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -68180,7 +68180,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -68293,7 +68293,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "on",
    "third_party_apps": {
@@ -68406,7 +68406,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "off",
    "third_party_apps": {
@@ -68519,7 +68519,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "yes",
    "third_party_apps": {
@@ -68632,7 +68632,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "0",
    "third_party_apps": {
@@ -68745,7 +68745,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -68858,7 +68858,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -68972,7 +68972,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69086,7 +69086,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69200,7 +69200,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69314,7 +69314,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69428,7 +69428,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69542,7 +69542,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69656,7 +69656,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69770,7 +69770,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69884,7 +69884,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -69998,7 +69998,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70112,7 +70112,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70226,7 +70226,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70340,7 +70340,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70454,7 +70454,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70568,7 +70568,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70682,7 +70682,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70796,7 +70796,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -70910,7 +70910,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71024,7 +71024,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71138,7 +71138,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71252,7 +71252,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71366,7 +71366,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71480,7 +71480,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71594,7 +71594,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71708,7 +71708,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -71837,7 +71837,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [
     "a",
     "b"
@@ -71956,7 +71956,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72075,7 +72075,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72190,7 +72190,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72312,7 +72312,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72436,7 +72436,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72549,7 +72549,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72667,7 +72667,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72783,7 +72783,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -72900,7 +72900,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73018,7 +73018,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73155,7 +73155,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73272,7 +73272,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73390,7 +73390,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73503,7 +73503,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73620,7 +73620,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73764,7 +73764,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -73899,7 +73899,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -74050,7 +74050,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
@@ -74187,7 +74187,7 @@
     "resource_proxy_url": "",
     "skip_ssl_verify": false
    },
-   "refresh_account_interval_minute": 5,
+   "refresh_account_interval_minute": 60,
    "sensitive_words": [],
    "sentinel_solver_url": "",
    "third_party_apps": {
