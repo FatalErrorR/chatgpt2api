@@ -107,7 +107,7 @@ func (h *AIHandler) chat(c *gin.Context) {
 		c.Writer.Flush()
 		return
 	}
-	cacheKey := h.service.ProtocolCacheKey(body, messages, stream)
+	cacheKey := h.service.ProtocolCacheKey("chat.completions", body, messages, stream)
 	if stream {
 		var cached []gin.H
 		if !search && h.service.CachedProtocol(cacheKey, true, &cached) {
@@ -117,6 +117,7 @@ func (h *AIHandler) chat(c *gin.Context) {
 			}
 			c.Writer.WriteString("data: [DONE]\n\n")
 			c.Writer.Flush()
+			callLog.Save("命中缓存", "success", nil)
 			return
 		}
 		id, created := service.NewID("chatcmpl-"), time.Now().Unix()
@@ -174,6 +175,7 @@ func (h *AIHandler) chat(c *gin.Context) {
 	var cached gin.H
 	if !search && h.service.CachedProtocol(cacheKey, false, &cached) {
 		c.JSON(http.StatusOK, cached)
+		callLog.Save("命中缓存", "success", nil)
 		return
 	}
 	id, created := service.NewID("chatcmpl-"), time.Now().Unix()
@@ -271,7 +273,7 @@ func (h *AIHandler) responses(c *gin.Context) {
 		c.JSON(http.StatusOK, response)
 		return
 	}
-	cacheKey := h.service.ProtocolCacheKey(body, messages, stream)
+	cacheKey := h.service.ProtocolCacheKey("responses", body, messages, stream)
 	if stream {
 		if !search {
 			var cached []gin.H
@@ -282,6 +284,7 @@ func (h *AIHandler) responses(c *gin.Context) {
 				}
 				c.Writer.WriteString("data: [DONE]\n\n")
 				c.Writer.Flush()
+				callLog.Save("命中缓存", "success", nil)
 				return
 			}
 		}
@@ -364,6 +367,7 @@ func (h *AIHandler) responses(c *gin.Context) {
 		var cached gin.H
 		if h.service.CachedProtocol(cacheKey, false, &cached) {
 			c.JSON(http.StatusOK, cached)
+			callLog.Save("命中缓存", "success", nil)
 			return
 		}
 	}
@@ -1075,7 +1079,9 @@ func writeImageError(c *gin.Context, err error) {
 	}
 	message := err.Error()
 	lower := strings.ToLower(message)
-	if strings.Contains(lower, "backend-api/") || strings.Contains(lower, "status=") || strings.Contains(lower, "body=") || strings.Contains(lower, "chatgpt.com") || strings.Contains(lower, "upstreamhttperror") {
+	if code == "upstream_prepare_rejected" {
+		message = "The upstream rejected the conversation preparation request. Try again with fewer reference images, or retry later."
+	} else if strings.Contains(lower, "backend-api/") || strings.Contains(lower, "status=") || strings.Contains(lower, "body=") || strings.Contains(lower, "chatgpt.com") || strings.Contains(lower, "upstreamhttperror") {
 		message = "The image generation request failed. Please try again later."
 	}
 	c.JSON(status, gin.H{"error": gin.H{"message": message, "type": errorType, "param": param, "code": code}})

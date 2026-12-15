@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -45,7 +46,7 @@ func main() {
 		log.Fatal(err)
 	}
 	application.Start(ctx)
-	server := &http.Server{Addr: ":" + cfg.Port, Handler: application.Engine, ReadHeaderTimeout: 10 * time.Second}
+	server := &http.Server{Addr: net.JoinHostPort(cfg.Bind, cfg.Port), Handler: application.Engine, ReadHeaderTimeout: 10 * time.Second}
 	if err := application.Serve(ctx, server, application.ShutdownGrace()); err != nil {
 		log.Fatal(err)
 	}
