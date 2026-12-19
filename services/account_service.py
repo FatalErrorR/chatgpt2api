@@ -72,8 +72,8 @@ class AccountService:
     _REFRESH_TOKEN_KEEPALIVE_BATCH_SIZE = 3
     _TOKEN_REFRESH_ERROR_BACKOFF_SECONDS = 5 * 60
     # OAuth 明确拒绝了这个 refresh_token（401 refresh_token_reused / refresh_token_invalidated、400 invalid_grant），
-    # 再试也不会成功，只会白白走代理发请求；隔 6 小时再试，强制刷新也不例外。重新登录会清掉这个记录。
-    _TOKEN_REFRESH_REJECTED_BACKOFF_SECONDS = 6 * 60 * 60
+    # 再试也不会成功，只会白白走代理发请求；隔 1 天再试，强制刷新、refresh_token 保活也不例外。重新登录会清掉这个记录。
+    _TOKEN_REFRESH_REJECTED_BACKOFF_SECONDS = 24 * 60 * 60
     _TOKEN_REFRESH_REJECTED_PATTERN = re.compile(r"^oauth_refresh_http_40[01]\b")
     _OAUTH_TOKEN_URL = "https://auth.openai.com/oauth/token"
     _OAUTH_CLIENT_ID = "app_2SKx67EdpoN0G6j64rFvigXD"
@@ -391,7 +391,9 @@ class AccountService:
         last_error_at = self._parse_time(account.get("last_token_refresh_error_at"))
         if last_error_at is None:
             return False
-        return (now - last_error_at).total_seconds() < self._REFRESH_TOKEN_KEEPALIVE_ERROR_BACKOFF_SECONDS
+        backoff = (self._TOKEN_REFRESH_REJECTED_BACKOFF_SECONDS if self._token_refresh_rejected(account)
+                   else self._REFRESH_TOKEN_KEEPALIVE_ERROR_BACKOFF_SECONDS)
+        return (now - last_error_at).total_seconds() < backoff
 
     def _refresh_token_keepalive_anchor(self, account: dict) -> datetime | None:
         return (

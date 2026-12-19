@@ -154,12 +154,12 @@ class RefreshBackoffTests(unittest.TestCase):
         self.accounts.refresh_access_token(token, force=True)
         self.assertEqual(self.refresh.call_count, 1)
 
-    def test_rejected_refresh_token_is_retried_after_six_hours(self):
-        token = self.add(error=REUSED, error_age=timedelta(hours=5, minutes=50))
+    def test_rejected_refresh_token_is_retried_after_one_day(self):
+        token = self.add(error=REUSED, error_age=timedelta(hours=23, minutes=50))
         self.accounts.refresh_access_token(token, force=True)
         self.refresh.assert_not_called()
 
-        token = self.add(error=REUSED, error_age=timedelta(hours=6, minutes=1))
+        token = self.add(error=REUSED, error_age=timedelta(hours=24, minutes=1))
         self.refresh.side_effect = RuntimeError(REUSED)
         self.accounts.refresh_access_token(token)
         self.assertEqual(self.refresh.call_count, 1)
@@ -177,7 +177,8 @@ class RefreshBackoffTests(unittest.TestCase):
     def test_expiring_list_skips_accounts_whose_refresh_is_backing_off(self):
         fresh = self.add()
         rejected = self.add(error=REUSED, error_age=timedelta(minutes=10))
-        rejected_long_ago = self.add(error=REUSED, error_age=timedelta(hours=7))
+        rejected_long_ago = self.add(error=REUSED, error_age=timedelta(hours=25))
+        rejected_hours_ago = self.add(error=REUSED, error_age=timedelta(hours=7))
         network_recent = self.add(error=NETWORK, error_age=timedelta(minutes=1))
         network_old = self.add(error=NETWORK, error_age=timedelta(minutes=6))
         disabled = self.add(status="禁用")
@@ -186,8 +187,21 @@ class RefreshBackoffTests(unittest.TestCase):
         expiring = self.accounts.list_expiring_access_tokens()
 
         self.assertCountEqual(expiring, [fresh, rejected_long_ago, network_old])
-        for token in (rejected, network_recent, disabled, not_expiring):
+        for token in (rejected, rejected_hours_ago, network_recent, disabled, not_expiring):
             self.assertNotIn(token, expiring)
+
+    def test_keepalive_waits_a_day_after_a_rejection_but_six_hours_after_other_errors(self):
+        now = datetime.now(timezone.utc)
+        for error, age, expected in (
+            (REUSED, timedelta(hours=7), True),
+            (REUSED, timedelta(hours=24, minutes=1), False),
+            (NETWORK, timedelta(hours=5), True),
+            (NETWORK, timedelta(hours=7), False),
+        ):
+            with self.subTest(error=error[:30], age=age):
+                account = {"last_token_refresh_error": error,
+                           "last_token_refresh_error_at": (now - age).isoformat()}
+                self.assertEqual(self.accounts._recent_refresh_token_keepalive_error(account, now), expected)
 
     def test_relogin_clears_the_rejection(self):
         token = self.add(error=REUSED, error_age=timedelta(minutes=10))
