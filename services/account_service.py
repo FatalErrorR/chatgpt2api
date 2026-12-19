@@ -71,6 +71,10 @@ class AccountService:
     _REFRESH_TOKEN_KEEPALIVE_ERROR_BACKOFF_SECONDS = 6 * 60 * 60
     _REFRESH_TOKEN_KEEPALIVE_BATCH_SIZE = 3
     _TOKEN_REFRESH_ERROR_BACKOFF_SECONDS = 5 * 60
+    # OAuth 明确拒绝了这个 refresh_token（401 refresh_token_reused / refresh_token_invalidated、400 invalid_grant），
+    # 再试也不会成功，只会白白走代理发请求；隔 6 小时再试，强制刷新也不例外。重新登录会清掉这个记录。
+    _TOKEN_REFRESH_REJECTED_BACKOFF_SECONDS = 6 * 60 * 60
+    _TOKEN_REFRESH_REJECTED_PATTERN = re.compile(r"^oauth_refresh_http_40[01]\b")
     _OAUTH_TOKEN_URL = "https://auth.openai.com/oauth/token"
     _OAUTH_CLIENT_ID = "app_2SKx67EdpoN0G6j64rFvigXD"
     _OAUTH_USER_AGENT = (
@@ -367,11 +371,21 @@ class AccountService:
             {"source": event, "token": anonymize_token(access_token), "error": str(error or "")},
         )
 
-    def _recent_token_refresh_error(self, account: dict) -> bool:
+    @classmethod
+    def _token_refresh_rejected(cls, account: dict) -> bool:
+        return bool(cls._TOKEN_REFRESH_REJECTED_PATTERN.match(str(account.get("last_token_refresh_error") or "")))
+
+    def _recent_token_refresh_error(self, account: dict, *, rejected_only: bool = False) -> bool:
+        """上次刷新失败还在退避期内。被 OAuth 拒绝的退避 6 小时，网络之类的临时错误退避 5 分钟；
+        rejected_only=True 时只看前者（强制刷新用：临时错误可以马上重试，被拒绝的不行）。"""
         last_error_at = self._parse_time(account.get("last_token_refresh_error_at"))
         if last_error_at is None:
             return False
-        return (datetime.now(timezone.utc) - last_error_at).total_seconds() < self._TOKEN_REFRESH_ERROR_BACKOFF_SECONDS
+        rejected = self._token_refresh_rejected(account)
+        if rejected_only and not rejected:
+            return False
+        backoff = self._TOKEN_REFRESH_REJECTED_BACKOFF_SECONDS if rejected else self._TOKEN_REFRESH_ERROR_BACKOFF_SECONDS
+        return (datetime.now(timezone.utc) - last_error_at).total_seconds() < backoff
 
     def _recent_refresh_token_keepalive_error(self, account: dict, now: datetime) -> bool:
         last_error_at = self._parse_time(account.get("last_token_refresh_error_at"))
@@ -494,7 +508,7 @@ class AccountService:
             refresh_token = str(account.get("refresh_token") or "").strip()
             if not refresh_token:
                 return active_token
-            if not force and self._recent_token_refresh_error(account):
+            if self._recent_token_refresh_error(account, rejected_only=force):
                 return active_token
             try:
                 token_data = self._request_access_token_refresh(refresh_token, account)
@@ -987,13 +1001,17 @@ class AccountService:
         return {"ok": True, "auth_code": auth_code}
 
     def list_expiring_access_tokens(self) -> list[str]:
+        """快过期、该提前刷新的 token。上次刷新失败还在退避期的不算：这时刷新会被跳过，
+        巡检拿去查一遍只是白发 /me 等请求（refresh_token 失效的账号以前每 5 分钟被查一次）。"""
         with self._lock:
             return [
                 token
                 for account in self._accounts.values()
                 if str(account.get("refresh_token") or "").strip()
+                and account.get("status") != "禁用"
                 and (token := str(account.get("access_token") or "").strip())
                 and self._token_needs_refresh(token)
+                and not self._recent_token_refresh_error(account)
             ]
 
     def list_refresh_token_keepalive_tokens(self) -> list[str]:
@@ -1348,28 +1366,31 @@ class AccountService:
             ]
 
     @staticmethod
-    def _restore_due(restore_at: object, now: datetime) -> bool:
-        """限流账号到没到额度重置时间；没记录或认不出的时间按已到处理，免得一直查不到。"""
+    def _restore_due(restore_at: object, now: datetime) -> bool | None:
+        """限流账号到没到额度重置时间；没记录或认不出的时间返回 None。"""
         text = str(restore_at or "").strip()
         if not text:
-            return True
+            return None
         try:
             moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
         except ValueError:
-            return True
+            return None
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=timezone.utc)
         return moment <= now
 
-    def list_due_limited_tokens(self, now: datetime | None = None) -> list[str]:
-        """到了额度重置时间（或没记录重置时间）的限流账号：只有这些值得去上游查一次。"""
+    def list_due_limited_tokens(self, now: datetime | None = None, *, include_unknown: bool = True) -> list[str]:
+        """到了额度重置时间的限流账号：只有这些值得去上游查一次。
+        没记录（或认不出）重置时间的，include_unknown=True 才算上：巡检只在整体刷新那拍带上它们，
+        不然它们每 5 分钟都会被查一次。"""
         now = now or datetime.now(timezone.utc)
         with self._lock:
             return [
                 token
                 for item in self._accounts.values()
                 if item.get("status") == "限流"
-                   and self._restore_due(item.get("restore_at"), now)
+                   and (due := self._restore_due(item.get("restore_at"), now)) is not False
+                   and (include_unknown or due is True)
                    and (token := item.get("access_token") or "")
             ]
 

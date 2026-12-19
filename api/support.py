@@ -80,7 +80,8 @@ def sanitize_sub2api_servers(servers: list[dict]) -> list[dict]:
     return [sanitized for server in servers if (sanitized := sanitize_sub2api_server(server)) is not None]
 
 
-# 巡检节拍：每拍只查到了重置时间的限流账号、快过期的 token 和到期的 refresh token 保活，都是按需的
+# 巡检节拍：每拍只查到了重置时间的限流账号、快过期的 token 和到期的 refresh token 保活，都是按需的。
+# 没记录重置时间的限流账号跟正常账号一起按「账号刷新间隔」查；refresh_token 被拒的账号由 account_service 退避。
 ACCOUNT_WATCH_TICK_SECONDS = 5 * 60
 
 
@@ -89,7 +90,7 @@ def account_watch_tick(now: float, last_full_refresh_at: float | None) -> float 
     间隔每拍重新读，改了设置不用重启。返回这次整体刷新的时间（没刷就原样返回上次的）。"""
     full_interval = max(1, config.refresh_account_interval_minute) * 60
     full_due = last_full_refresh_at is None or now - last_full_refresh_at >= full_interval
-    limited_tokens = account_service.list_due_limited_tokens()
+    limited_tokens = account_service.list_due_limited_tokens(include_unknown=full_due)
     normal_tokens = account_service.list_normal_tokens() if full_due else []
     expiring_tokens = account_service.list_expiring_access_tokens()
     keepalive_tokens = account_service.list_refresh_token_keepalive_tokens()
